@@ -1,0 +1,284 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Release-NoAVX2|x64">
+      <Configuration>Release-NoAVX2</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <VCProjectVersion>17.0</VCProjectVersion>
+    <Keyword>Win32Proj</Keyword>
+    <ProjectGuid>{5CEE4A44-32B0-4A00-917C-441C30DDF9E3}</ProjectGuid>
+    <RootNamespace>CKPESkyrimSE</RootNamespace>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>v143</PlatformToolset>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <CharacterSet>MultiByte</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release-NoAVX2|x64'" Label="Configuration">
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>v143</PlatformToolset>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <CharacterSet>MultiByte</CharacterSet>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="ExtensionSettings">
+  </ImportGroup>
+  <ImportGroup Label="Shared">
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Condition="'$(Configuration)|$(Platform)'=='Release-NoAVX2|x64'" Label="PropertySheets">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <OutDir>$(SolutionDir)$(Platform)\</OutDir>
+    <IntDir>$(SolutionDir)$(Platform)\$(ProjectName)\$(Configuration)\</IntDir>
+    <IncludePath>$(SolutionDir)Dependencies\DirectXTex\include;$(SolutionDir)CKPE\Include;$(SolutionDir)CKPE.Starfield\Include;$(SolutionDir)CKPE.Common\Include;$(SolutionDir)Dependencies\xbyak;$(SolutionDir)CKPE.PluginAPI\Include;$(SolutionDir)Dependencies\qt5;$(IncludePath)</IncludePath>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release-NoAVX2|x64'">
+    <OutDir>$(SolutionDir)$(Platform)\</OutDir>
+    <IntDir>$(SolutionDir)$(Platform)\$(ProjectName)\$(Configuration)\</IntDir>
+    <IncludePath>$(SolutionDir)Dependencies\DirectXTex\include;$(SolutionDir)CKPE\Include;$(SolutionDir)CKPE.Starfield\Include;$(SolutionDir)CKPE.Common\Include;$(SolutionDir)Dependencies\xbyak;$(SolutionDir)CKPE.PluginAPI\Include;$(SolutionDir)Dependencies\qt5;$(IncludePath)</IncludePath>
+  </PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <SDLCheck>true</SDLCheck>
+      <PreprocessorDefinitions>NDEBUG;CKPESTARFIELD_EXPORTS;_WINDOWS;_USRDLL;WIN32_LEAN_AND_MEAN;NOMINMAX;_CRT_SECURE_NO_WARNINGS;CKPE_NO_LOGGER_FUNCTION;XBYAK_NO_OP_NAMES;_SILENCE_CXX23_DENORM_DEPRECATION_WARNING;_SILENCE_ALL_CXX23_DEPRECATION_WARNINGS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <PrecompiledHeaderFile>
+      </PrecompiledHeaderFile>
+      <LanguageStandard>stdcpplatest</LanguageStandard>
+      <InlineFunctionExpansion>AnySuitable</InlineFunctionExpansion>
+      <FavorSizeOrSpeed>Speed</FavorSizeOrSpeed>
+      <RuntimeLibrary>MultiThreaded</RuntimeLibrary>
+      <FloatingPointModel>Fast</FloatingPointModel>
+      <CallingConvention>StdCall</CallingConvention>
+      <EnableEnhancedInstructionSet>AdvancedVectorExtensions</EnableEnhancedInstructionSet>
+      <UseFullPaths>false</UseFullPaths>
+      <DisableSpecificWarnings>6031;6387;26495;4244;26813;4312;4302;4311;6386</DisableSpecificWarnings>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+      <OptimizeReferences>true</OptimizeReferences>
+      <GenerateDebugInformation>false</GenerateDebugInformation>
+      <EnableUAC>false</EnableUAC>
+      <AdditionalLibraryDirectories>$(SolutionDir)\Dependencies\DirectXTex\lib;$(SolutionDir)$(Platform);$(SolutionDir)$(Platform)\Release\;$(SolutionDir)$(Platform)\$(Configuration)\;$(SolutionDir)\Dependencies\qt5\lib;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalDependencies>CKPE.lib;CKPE.Common.lib;CKPE.PluginAPI.lib;comctl32.lib;dxgi.lib;d3d11.lib;DirectXTex.lib;d3dcompiler.lib;dxguid.lib;ImGUI.lib;libdeflate.lib;shlwapi.lib;Qt5Core.lib;Qt5Gui.lib;Qt5Widgets.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+    <PreBuildEvent>
+      <Command>powershell -ExecutionPolicy Bypass -File "$(SolutionDir)$(ProjectName)\scripts.ps1"</Command>
+    </PreBuildEvent>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release-NoAVX2|x64'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <SDLCheck>true</SDLCheck>
+      <PreprocessorDefinitions>NDEBUG;CKPESTARFIELD_EXPORTS;_WINDOWS;_USRDLL;WIN32_LEAN_AND_MEAN;NOMINMAX;_CRT_SECURE_NO_WARNINGS;CKPE_NO_LOGGER_FUNCTION;XBYAK_NO_OP_NAMES;_SILENCE_CXX23_DENORM_DEPRECATION_WARNING;_SILENCE_ALL_CXX23_DEPRECATION_WARNINGS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <PrecompiledHeaderFile>
+      </PrecompiledHeaderFile>
+      <LanguageStandard>stdcpplatest</LanguageStandard>
+      <InlineFunctionExpansion>AnySuitable</InlineFunctionExpansion>
+      <FavorSizeOrSpeed>Speed</FavorSizeOrSpeed>
+      <RuntimeLibrary>MultiThreaded</RuntimeLibrary>
+      <FloatingPointModel>Fast</FloatingPointModel>
+      <CallingConvention>StdCall</CallingConvention>
+      <EnableEnhancedInstructionSet>StreamingSIMDExtensions2</EnableEnhancedInstructionSet>
+      <UseFullPaths>false</UseFullPaths>
+      <DisableSpecificWarnings>6031;6387;26495;4244;26813;4312;4302;4311;6386</DisableSpecificWarnings>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+      <OptimizeReferences>true</OptimizeReferences>
+      <GenerateDebugInformation>false</GenerateDebugInformation>
+      <EnableUAC>false</EnableUAC>
+      <AdditionalLibraryDirectories>$(SolutionDir)\Dependencies\DirectXTex\lib;$(SolutionDir)$(Platform);$(SolutionDir)$(Platform)\Release\;$(SolutionDir)$(Platform)\$(Configuration)\;$(SolutionDir)\Dependencies\qt5\lib;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalDependencies>CKPE.lib;CKPE.Common.lib;CKPE.PluginAPI.lib;comctl32.lib;dxgi.lib;d3d11.lib;DirectXTex.lib;d3dcompiler.lib;dxguid.lib;ImGUI.lib;libdeflate.lib;shlwapi.lib;Qt5Core.lib;Qt5Gui.lib;Qt5Widgets.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+    <PreBuildEvent>
+      <Command>powershell -ExecutionPolicy Bypass -File "$(SolutionDir)$(ProjectName)\scripts.ps1"</Command>
+    </PreBuildEvent>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClCompile Include="dllmain.cpp" />
+    <ClCompile Include="Src\CKPE.Starfield.Runner.cpp" />
+    <ClCompile Include="Src\CKPE.Starfield.VersionLists.cpp" />
+    <ClCompile Include="Src\EditorAPI\BSSimpleLock.cpp" />
+    <ClCompile Include="Src\EditorAPI\BSSpinLock.cpp" />
+    <ClCompile Include="Src\EditorAPI\BSString.cpp" />
+    <ClCompile Include="Src\EditorAPI\BSStringCache.cpp" />
+    <ClCompile Include="Src\EditorAPI\Forms\TESForm.cpp" />
+    <ClCompile Include="Src\EditorAPI\NiAPI\NiMemoryManager.cpp" />
+    <ClCompile Include="Src\EditorAPI\NiAPI\NiRTTI.cpp" />
+    <ClCompile Include="Src\EditorAPI\TESFile.cpp" />
+    <ClCompile Include="Src\Patches\CKPE.Starfield.Patch.AboutWindow.cpp" />
+    <ClCompile Include="Src\Patches\CKPE.Starfield.Patch.AllowMultipleWindowAndMaster.cpp" />
+    <ClCompile Include="Src\Patches\CKPE.Starfield.Patch.AllowSaveESMandMasterESP.cpp" />
+    <ClCompile Include="Src\Patches\CKPE.Starfield.Patch.BSArchiveManager.cpp" />
+    <ClCompile Include="Src\Patches\CKPE.Starfield.Patch.CellViewWindow.cpp" />
+    <ClCompile Include="Src\Patches\CKPE.Starfield.Patch.Console.cpp" />
+    <ClCompile Include="Src\Patches\CKPE.Starfield.Patch.CrashDump.cpp" />
+    <ClCompile Include="Src\Patches\CKPE.Starfield.Patch.DataWindow.cpp" />
+    <ClCompile Include="Src\Patches\CKPE.Starfield.Patch.DeferredDlg.cpp" />
+    <ClCompile Include="Src\Patches\CKPE.Starfield.Patch.DisableAssertion.cpp" />
+    <ClCompile Include="Src\Patches\CKPE.Starfield.Patch.FixQuoteCmdLine.cpp" />
+    <ClCompile Include="Src\Patches\CKPE.Starfield.Patch.FlowChartX.cpp" />
+    <ClCompile Include="Src\Patches\CKPE.Starfield.Patch.LayersWindow.cpp" />
+    <ClCompile Include="Src\Patches\CKPE.Starfield.Patch.LoadMaterialsQSplash.cpp" />
+    <ClCompile Include="Src\Patches\CKPE.Starfield.Patch.LooseFileStream.cpp" />
+    <ClCompile Include="Src\Patches\CKPE.Starfield.Patch.MainWindow.cpp" />
+    <ClCompile Include="Src\Patches\CKPE.Starfield.Patch.MemoryManager.cpp" />
+    <ClCompile Include="Src\Patches\CKPE.Starfield.Patch.ModernThemePatchAdditional.cpp" />
+    <ClCompile Include="Src\Patches\CKPE.Starfield.Patch.ObjectWindow.cpp" />
+    <ClCompile Include="Src\Patches\CKPE.Starfield.Patch.OptimizationLoad.cpp" />
+    <ClCompile Include="Src\Patches\CKPE.Starfield.Patch.PapyrusEditorLimit.cpp" />
+    <ClCompile Include="Src\Patches\CKPE.Starfield.Patch.ProgressWindow.cpp" />
+    <ClCompile Include="Src\Patches\CKPE.Starfield.Patch.RemoveCheckDriver.cpp" />
+    <ClCompile Include="Src\Patches\CKPE.Starfield.Patch.RemoveSpamMessage.cpp" />
+    <ClCompile Include="Src\Patches\CKPE.Starfield.Patch.RemoveThreadDpi.cpp" />
+    <ClCompile Include="Src\Patches\CKPE.Starfield.Patch.RemoveUselessMessages.cpp" />
+    <ClCompile Include="Src\Patches\CKPE.Starfield.Patch.RenameCreationKitApp.cpp" />
+    <ClCompile Include="Src\Patches\CKPE.Starfield.Patch.ReplaceImgQSplashWnd.cpp" />
+    <ClCompile Include="Src\Patches\CKPE.Starfield.Patch.RTDynamicCastCrash.cpp" />
+    <ClCompile Include="Src\Patches\CKPE.Starfield.Patch.RunAppWithoutNet.cpp" />
+    <ClCompile Include="Src\Patches\CKPE.Starfield.Patch.SkipTopicInfoValidation.cpp" />
+    <ClCompile Include="Src\Patches\CKPE.Starfield.Patch.TESDataHandlerRE.cpp" />
+    <ClCompile Include="Src\Patches\CKPE.Starfield.Patch.TESFormRE.cpp" />
+    <ClCompile Include="Src\Patches\CKPE.Starfield.Patch.TESPointerHandleDetail.cpp" />
+    <ClCompile Include="Src\Patches\CKPE.Starfield.Patch.Unicode.cpp" />
+    <ClCompile Include="Src\Patches\CKPE.Starfield.Patch.VersionControlMergeWorkaround.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ResourceCompile Include="resource_version.rc" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="Include\CKPE.Starfield.Runner.h" />
+    <ClInclude Include="Include\CKPE.Starfield.VersionLists.h" />
+    <ClInclude Include="Include\EditorAPI\BGSLocalizedString.h" />
+    <ClInclude Include="Include\EditorAPI\BSEntryString.h" />
+    <ClInclude Include="Include\EditorAPI\BSFile.h" />
+    <ClInclude Include="Include\EditorAPI\BSFixedString.h" />
+    <ClInclude Include="Include\EditorAPI\BSReflection.h" />
+    <ClInclude Include="Include\EditorAPI\BSResources.h" />
+    <ClInclude Include="Include\EditorAPI\BSSimpleLock.h" />
+    <ClInclude Include="Include\EditorAPI\BSSpinLock.h" />
+    <ClInclude Include="Include\EditorAPI\BSString.h" />
+    <ClInclude Include="Include\EditorAPI\BSStringCache.h" />
+    <ClInclude Include="Include\EditorAPI\BSTArray.h" />
+    <ClInclude Include="Include\EditorAPI\BSTList.h" />
+    <ClInclude Include="Include\EditorAPI\Forms\BaseFormComponent.h" />
+    <ClInclude Include="Include\EditorAPI\Forms\BGSDefaultLayer.h" />
+    <ClInclude Include="Include\EditorAPI\Forms\BGSDestructibleObjectForm.h" />
+    <ClInclude Include="Include\EditorAPI\Forms\BGSEquip.h" />
+    <ClInclude Include="Include\EditorAPI\Forms\BGSKeyword.h" />
+    <ClInclude Include="Include\EditorAPI\Forms\BGSKeywordForm.h" />
+    <ClInclude Include="Include\EditorAPI\Forms\BGSMod.h" />
+    <ClInclude Include="Include\EditorAPI\Forms\BGSModelMaterialSwap.h" />
+    <ClInclude Include="Include\EditorAPI\Forms\BGSObjectPlacementDefaults.h" />
+    <ClInclude Include="Include\EditorAPI\Forms\BGSOpenCloseForm.h" />
+    <ClInclude Include="Include\EditorAPI\Forms\BGSPapyrusScriptsComponent.h" />
+    <ClInclude Include="Include\EditorAPI\Forms\BGSPreviewTransform.h" />
+    <ClInclude Include="Include\EditorAPI\Forms\BGSPropertySheet.h" />
+    <ClInclude Include="Include\EditorAPI\Forms\BGSSnapBehavior.h" />
+    <ClInclude Include="Include\EditorAPI\Forms\BGSSnapTemplate.h" />
+    <ClInclude Include="Include\EditorAPI\Forms\BGSSnapTemplateComponent.h" />
+    <ClInclude Include="Include\EditorAPI\Forms\BGSTransform.h" />
+    <ClInclude Include="Include\EditorAPI\Forms\TESBoundAnimObject.h" />
+    <ClInclude Include="Include\EditorAPI\Forms\TESBoundObject.h" />
+    <ClInclude Include="Include\EditorAPI\Forms\TESCellUseList.h" />
+    <ClInclude Include="Include\EditorAPI\Forms\TESForm.h" />
+    <ClInclude Include="Include\EditorAPI\Forms\TESFullName.h" />
+    <ClInclude Include="Include\EditorAPI\Forms\TESModel.h" />
+    <ClInclude Include="Include\EditorAPI\Forms\TESObject.h" />
+    <ClInclude Include="Include\EditorAPI\Forms\TESObjectCELL.h" />
+    <ClInclude Include="Include\EditorAPI\Forms\TESObjectLIGH.h" />
+    <ClInclude Include="Include\EditorAPI\Forms\TESObjectREFR.h" />
+    <ClInclude Include="Include\EditorAPI\Forms\TESValueForm.h" />
+    <ClInclude Include="Include\EditorAPI\Forms\TESWeightForm.h" />
+    <ClInclude Include="Include\EditorAPI\Interfaces\IKeywordFormBase.h" />
+    <ClInclude Include="Include\EditorAPI\Interfaces\IPapyrusScriptsBase.h" />
+    <ClInclude Include="Include\EditorAPI\NiAPI\NiAVObject.h" />
+    <ClInclude Include="Include\EditorAPI\NiAPI\NiColor.h" />
+    <ClInclude Include="Include\EditorAPI\NiAPI\NiMatrix.h" />
+    <ClInclude Include="Include\EditorAPI\NiAPI\NiMemoryManager.h" />
+    <ClInclude Include="Include\EditorAPI\NiAPI\NiNode.h" />
+    <ClInclude Include="Include\EditorAPI\NiAPI\NiObject.h" />
+    <ClInclude Include="Include\EditorAPI\NiAPI\NiObjectNET.h" />
+    <ClInclude Include="Include\EditorAPI\NiAPI\NiPoint.h" />
+    <ClInclude Include="Include\EditorAPI\NiAPI\NiRefObject.h" />
+    <ClInclude Include="Include\EditorAPI\NiAPI\NiRTTI.h" />
+    <ClInclude Include="Include\EditorAPI\NiAPI\NiTObjectArray.h" />
+    <ClInclude Include="Include\EditorAPI\NiAPI\NiTransform.h" />
+    <ClInclude Include="Include\EditorAPI\NiAPI\NiTSimpleArray.h" />
+    <ClInclude Include="Include\EditorAPI\NiAPI\NiTypes.h" />
+    <ClInclude Include="Include\EditorAPI\TESDataHandler.h" />
+    <ClInclude Include="Include\EditorAPI\TESFile.h" />
+    <ClInclude Include="Include\EditorAPI\TESPointerHandleDetail.h" />
+    <ClInclude Include="Include\Patches\CKPE.Starfield.Patch.AboutWindow.h" />
+    <ClInclude Include="Include\Patches\CKPE.Starfield.Patch.AllowMultipleWindowAndMaster.h" />
+    <ClInclude Include="Include\Patches\CKPE.Starfield.Patch.AllowSaveESMandMasterESP.h" />
+    <ClInclude Include="Include\Patches\CKPE.Starfield.Patch.BSArchiveManager.h" />
+    <ClInclude Include="Include\Patches\CKPE.Starfield.Patch.CellViewWindow.h" />
+    <ClInclude Include="Include\Patches\CKPE.Starfield.Patch.Console.h" />
+    <ClInclude Include="Include\Patches\CKPE.Starfield.Patch.CrashDump.h" />
+    <ClInclude Include="Include\Patches\CKPE.Starfield.Patch.DataWindow.h" />
+    <ClInclude Include="Include\Patches\CKPE.Starfield.Patch.DeferredDlg.h" />
+    <ClInclude Include="Include\Patches\CKPE.Starfield.Patch.DisableAssertion.h" />
+    <ClInclude Include="Include\Patches\CKPE.Starfield.Patch.FixQuoteCmdLine.h" />
+    <ClInclude Include="Include\Patches\CKPE.Starfield.Patch.FlowChartX.h" />
+    <ClInclude Include="Include\Patches\CKPE.Starfield.Patch.LayersWindow.h" />
+    <ClInclude Include="Include\Patches\CKPE.Starfield.Patch.LoadMaterialsQSplash.h" />
+    <ClInclude Include="Include\Patches\CKPE.Starfield.Patch.LooseFileStream.h" />
+    <ClInclude Include="Include\Patches\CKPE.Starfield.Patch.MainWindow.h" />
+    <ClInclude Include="Include\Patches\CKPE.Starfield.Patch.MemoryManager.h" />
+    <ClInclude Include="Include\Patches\CKPE.Starfield.Patch.ModernThemePatchAdditional.h" />
+    <ClInclude Include="Include\Patches\CKPE.Starfield.Patch.ObjectWindow.h" />
+    <ClInclude Include="Include\Patches\CKPE.Starfield.Patch.OptimizationLoad.h" />
+    <ClInclude Include="Include\Patches\CKPE.Starfield.Patch.PapyrusEditorLimit.h" />
+    <ClInclude Include="Include\Patches\CKPE.Starfield.Patch.ProgressWindow.h" />
+    <ClInclude Include="Include\Patches\CKPE.Starfield.Patch.RemoveCheckDriver.h" />
+    <ClInclude Include="Include\Patches\CKPE.Starfield.Patch.RemoveSpamMessage.h" />
+    <ClInclude Include="Include\Patches\CKPE.Starfield.Patch.RemoveThreadDpi.h" />
+    <ClInclude Include="Include\Patches\CKPE.Starfield.Patch.RemoveUselessMessages.h" />
+    <ClInclude Include="Include\Patches\CKPE.Starfield.Patch.RenameCreationKitApp.h" />
+    <ClInclude Include="Include\Patches\CKPE.Starfield.Patch.ReplaceImgQSplashWnd.h" />
+    <ClInclude Include="Include\Patches\CKPE.Starfield.Patch.RTDynamicCastCrash.h" />
+    <ClInclude Include="Include\Patches\CKPE.Starfield.Patch.RunAppWithoutNet.h" />
+    <ClInclude Include="Include\Patches\CKPE.Starfield.Patch.SkipTopicInfoValidation.h" />
+    <ClInclude Include="Include\Patches\CKPE.Starfield.Patch.TESDataHandlerRE.h" />
+    <ClInclude Include="Include\Patches\CKPE.Starfield.Patch.TESFormRE.h" />
+    <ClInclude Include="Include\Patches\CKPE.Starfield.Patch.TESPointerHandleDetail.h" />
+    <ClInclude Include="Include\Patches\CKPE.Starfield.Patch.Unicode.h" />
+    <ClInclude Include="Include\Patches\CKPE.Starfield.Patch.VersionControlMergeWorkaround.h" />
+    <ClInclude Include="resource_version.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <Text Include="build_version.txt" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Label="ExtensionTargets">
+  </ImportGroup>
+</Project>

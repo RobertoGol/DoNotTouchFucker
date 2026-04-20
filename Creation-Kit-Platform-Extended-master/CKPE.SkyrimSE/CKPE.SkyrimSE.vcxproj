@@ -1,0 +1,509 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Release-NoAVX2|x64">
+      <Configuration>Release-NoAVX2</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <VCProjectVersion>17.0</VCProjectVersion>
+    <Keyword>Win32Proj</Keyword>
+    <ProjectGuid>{919ba2a1-ae98-43a4-a0b0-540bd4139d39}</ProjectGuid>
+    <RootNamespace>CKPESkyrimSE</RootNamespace>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>v143</PlatformToolset>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <CharacterSet>MultiByte</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release-NoAVX2|x64'" Label="Configuration">
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>v143</PlatformToolset>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <CharacterSet>MultiByte</CharacterSet>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="ExtensionSettings">
+  </ImportGroup>
+  <ImportGroup Label="Shared">
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Condition="'$(Configuration)|$(Platform)'=='Release-NoAVX2|x64'" Label="PropertySheets">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <OutDir>$(SolutionDir)$(Platform)\</OutDir>
+    <IntDir>$(SolutionDir)$(Platform)\$(ProjectName)\$(Configuration)\</IntDir>
+    <IncludePath>$(SolutionDir)Dependencies\DirectXTex\include;$(SolutionDir)CKPE\Include;$(SolutionDir)CKPE.SkyrimSE\Include;$(SolutionDir)CKPE.Common\Include;$(SolutionDir)Dependencies\xbyak;$(SolutionDir)CKPE.SkyrimSE;$(SolutionDir)Dependencies\imgui;$(SolutionDir)Dependencies\libdeflate;$(SolutionDir)CKPE.PluginAPI\Include;$(IncludePath)</IncludePath>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release-NoAVX2|x64'">
+    <OutDir>$(SolutionDir)$(Platform)\</OutDir>
+    <IntDir>$(SolutionDir)$(Platform)\$(ProjectName)\$(Configuration)\</IntDir>
+    <IncludePath>$(SolutionDir)Dependencies\DirectXTex\include;$(SolutionDir)CKPE\Include;$(SolutionDir)CKPE.SkyrimSE\Include;$(SolutionDir)CKPE.Common\Include;$(SolutionDir)Dependencies\xbyak;$(SolutionDir)CKPE.SkyrimSE;$(SolutionDir)Dependencies\imgui;$(SolutionDir)Dependencies\libdeflate;$(SolutionDir)CKPE.PluginAPI\Include;$(IncludePath)</IncludePath>
+  </PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <SDLCheck>true</SDLCheck>
+      <PreprocessorDefinitions>NDEBUG;CKPESKYRIMSE_EXPORTS;_WINDOWS;_USRDLL;WIN32_LEAN_AND_MEAN;NOMINMAX;_CRT_SECURE_NO_WARNINGS;CKPE_NO_LOGGER_FUNCTION;XBYAK_NO_OP_NAMES;_SILENCE_CXX23_DENORM_DEPRECATION_WARNING;_SILENCE_ALL_CXX23_DEPRECATION_WARNINGS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <PrecompiledHeaderFile>
+      </PrecompiledHeaderFile>
+      <LanguageStandard>stdcpplatest</LanguageStandard>
+      <InlineFunctionExpansion>AnySuitable</InlineFunctionExpansion>
+      <FavorSizeOrSpeed>Speed</FavorSizeOrSpeed>
+      <RuntimeLibrary>MultiThreaded</RuntimeLibrary>
+      <FloatingPointModel>Fast</FloatingPointModel>
+      <CallingConvention>StdCall</CallingConvention>
+      <EnableEnhancedInstructionSet>AdvancedVectorExtensions</EnableEnhancedInstructionSet>
+      <DisableSpecificWarnings>6031;6387;26495;4244;26813;4312;4302;4311</DisableSpecificWarnings>
+      <StructMemberAlignment>Default</StructMemberAlignment>
+      <UseFullPaths>false</UseFullPaths>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+      <OptimizeReferences>true</OptimizeReferences>
+      <GenerateDebugInformation>false</GenerateDebugInformation>
+      <EnableUAC>false</EnableUAC>
+      <AdditionalLibraryDirectories>$(SolutionDir)\Dependencies\DirectXTex\lib;$(SolutionDir)$(Platform);$(SolutionDir)$(Platform)\$(Configuration)\;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalDependencies>CKPE.lib;CKPE.Common.lib;CKPE.PluginAPI.lib;comctl32.lib;dxgi.lib;d3d11.lib;DirectXTex.lib;d3dcompiler.lib;dxguid.lib;ImGUI.lib;libdeflate.lib;shlwapi.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+    <PreBuildEvent>
+      <Command>powershell -ExecutionPolicy Bypass -File "$(SolutionDir)$(ProjectName)\scripts.ps1"</Command>
+    </PreBuildEvent>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release-NoAVX2|x64'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <SDLCheck>true</SDLCheck>
+      <PreprocessorDefinitions>NDEBUG;CKPESKYRIMSE_EXPORTS;_WINDOWS;_USRDLL;WIN32_LEAN_AND_MEAN;NOMINMAX;_CRT_SECURE_NO_WARNINGS;CKPE_NO_LOGGER_FUNCTION;XBYAK_NO_OP_NAMES;_SILENCE_CXX23_DENORM_DEPRECATION_WARNING;_SILENCE_ALL_CXX23_DEPRECATION_WARNINGS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <PrecompiledHeaderFile>
+      </PrecompiledHeaderFile>
+      <LanguageStandard>stdcpplatest</LanguageStandard>
+      <InlineFunctionExpansion>AnySuitable</InlineFunctionExpansion>
+      <FavorSizeOrSpeed>Speed</FavorSizeOrSpeed>
+      <RuntimeLibrary>MultiThreaded</RuntimeLibrary>
+      <FloatingPointModel>Fast</FloatingPointModel>
+      <CallingConvention>StdCall</CallingConvention>
+      <EnableEnhancedInstructionSet>StreamingSIMDExtensions2</EnableEnhancedInstructionSet>
+      <DisableSpecificWarnings>6031;6387;26495;4244;26813;4312;4302;4311</DisableSpecificWarnings>
+      <StructMemberAlignment>Default</StructMemberAlignment>
+      <UseFullPaths>false</UseFullPaths>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+      <OptimizeReferences>true</OptimizeReferences>
+      <GenerateDebugInformation>false</GenerateDebugInformation>
+      <EnableUAC>false</EnableUAC>
+      <AdditionalLibraryDirectories>$(SolutionDir)\Dependencies\DirectXTex\lib;$(SolutionDir)$(Platform);$(SolutionDir)$(Platform)\$(Configuration)\;$(SolutionDir)$(Platform)\Release\;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalDependencies>CKPE.lib;CKPE.Common.lib;CKPE.PluginAPI.lib;comctl32.lib;dxgi.lib;d3d11.lib;DirectXTex.lib;d3dcompiler.lib;dxguid.lib;ImGUI.lib;libdeflate.lib;shlwapi.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+    <PreBuildEvent>
+      <Command>powershell -ExecutionPolicy Bypass -File "$(SolutionDir)$(ProjectName)\scripts.ps1"</Command>
+    </PreBuildEvent>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClCompile Include="..\Dependencies\DirectXTex\src\ScreenGrab11.cpp" />
+    <ClCompile Include="dllmain.cpp" />
+    <ClCompile Include="Src\CKPE.SkyrimSE.D3D11ImagespaceAA.cpp" />
+    <ClCompile Include="Src\CKPE.SkyrimSE.D3D11Shaders.cpp" />
+    <ClCompile Include="Src\CKPE.SkyrimSE.Runner.cpp" />
+    <ClCompile Include="Src\CKPE.SkyrimSE.VersionLists.cpp" />
+    <ClCompile Include="Src\EditorAPI\BaseFormComponent.cpp" />
+    <ClCompile Include="Src\EditorAPI\BSExtraData.cpp" />
+    <ClCompile Include="Src\EditorAPI\BSGraphicsTypes.cpp" />
+    <ClCompile Include="Src\EditorAPI\BSReadWriteLock.cpp" />
+    <ClCompile Include="Src\EditorAPI\BSShaderProperty.cpp" />
+    <ClCompile Include="Src\EditorAPI\BSShaderResourceManager.cpp" />
+    <ClCompile Include="Src\EditorAPI\BSSpinLock.cpp" />
+    <ClCompile Include="Src\EditorAPI\BSString.cpp" />
+    <ClCompile Include="Src\EditorAPI\Forms\TESForm.cpp" />
+    <ClCompile Include="Src\EditorAPI\NiAPI\NiCollisionUtils.cpp" />
+    <ClCompile Include="Src\EditorAPI\NiAPI\NiMemoryManager.cpp" />
+    <ClCompile Include="Src\EditorAPI\NiAPI\NiRefObject.cpp" />
+    <ClCompile Include="Src\EditorAPI\NiAPI\NiRTTI.cpp" />
+    <ClCompile Include="Src\EditorAPI\TESDialogSpell.cpp" />
+    <ClCompile Include="Src\EditorAPI\TESFile.cpp" />
+    <ClCompile Include="Src\Patches\CKPE.SkyrimSE.Patch.AddChangeRef.cpp" />
+    <ClCompile Include="Src\Patches\CKPE.SkyrimSE.Patch.AllowCreateBitArray.cpp" />
+    <ClCompile Include="Src\Patches\CKPE.SkyrimSE.Patch.AllowMultipleWindowAndMaster.cpp" />
+    <ClCompile Include="Src\Patches\CKPE.SkyrimSE.Patch.AllowPlayerKnowsCondition.cpp" />
+    <ClCompile Include="Src\Patches\CKPE.SkyrimSE.Patch.AllowSaveESMandMasterESP.cpp" />
+    <ClCompile Include="Src\Patches\CKPE.SkyrimSE.Patch.AlteredFormList.cpp" />
+    <ClCompile Include="Src\Patches\CKPE.SkyrimSE.Patch.BGSPerkRankArray.cpp" />
+    <ClCompile Include="Src\Patches\CKPE.SkyrimSE.Patch.BNetConvertUnicodeString.cpp" />
+    <ClCompile Include="Src\Patches\CKPE.SkyrimSE.Patch.BNetUploadWindow.cpp" />
+    <ClCompile Include="Src\Patches\CKPE.SkyrimSE.Patch.BrokenTerrainEditDlg.cpp" />
+    <ClCompile Include="Src\Patches\CKPE.SkyrimSE.Patch.BSArchiveManager.cpp" />
+    <ClCompile Include="Src\Patches\CKPE.SkyrimSE.Patch.BSPointerHandleManager.cpp" />
+    <ClCompile Include="Src\Patches\CKPE.SkyrimSE.Patch.CellViewWindow.cpp" />
+    <ClCompile Include="Src\Patches\CKPE.SkyrimSE.Patch.CheckD3D11.cpp" />
+    <ClCompile Include="Src\Patches\CKPE.SkyrimSE.Patch.CheckTextureInMaterial.cpp" />
+    <ClCompile Include="Src\Patches\CKPE.SkyrimSE.Patch.ChooseSoundFile.cpp" />
+    <ClCompile Include="Src\Patches\CKPE.SkyrimSE.Patch.Console.cpp" />
+    <ClCompile Include="Src\Patches\CKPE.SkyrimSE.Patch.CrashAfterMultipleMastersWarning.cpp" />
+    <ClCompile Include="Src\Patches\CKPE.SkyrimSE.Patch.CrashDump.cpp" />
+    <ClCompile Include="Src\Patches\CKPE.SkyrimSE.Patch.CrashDuplicateWorldspace.cpp" />
+    <ClCompile Include="Src\Patches\CKPE.SkyrimSE.Patch.CrashFlowChartX.cpp" />
+    <ClCompile Include="Src\Patches\CKPE.SkyrimSE.Patch.CrashFootstepSetRemove.cpp" />
+    <ClCompile Include="Src\Patches\CKPE.SkyrimSE.Patch.CrashHairKS.cpp" />
+    <ClCompile Include="Src\Patches\CKPE.SkyrimSE.Patch.CrashInvalidStrings.cpp" />
+    <ClCompile Include="Src\Patches\CKPE.SkyrimSE.Patch.CrashInventoryIterators.cpp" />
+    <ClCompile Include="Src\Patches\CKPE.SkyrimSE.Patch.CrashMergeForms.cpp" />
+    <ClCompile Include="Src\Patches\CKPE.SkyrimSE.Patch.CrashMHDTMoreThan70.cpp" />
+    <ClCompile Include="Src\Patches\CKPE.SkyrimSE.Patch.CrashNullptrDXGISurface.cpp" />
+    <ClCompile Include="Src\Patches\CKPE.SkyrimSE.Patch.CrashNullptrFaceGen.cpp" />
+    <ClCompile Include="Src\Patches\CKPE.SkyrimSE.Patch.CrashSortFunc.cpp" />
+    <ClCompile Include="Src\Patches\CKPE.SkyrimSE.Patch.CrashTestRadius.cpp" />
+    <ClCompile Include="Src\Patches\CKPE.SkyrimSE.Patch.CrashUploadBNetModWithArchive.cpp" />
+    <ClCompile Include="Src\Patches\CKPE.SkyrimSE.Patch.CrashUsingMore16NPCForFaceGen.cpp" />
+    <ClCompile Include="Src\Patches\CKPE.SkyrimSE.Patch.D3D11.cpp" />
+    <ClCompile Include="Src\Patches\CKPE.SkyrimSE.Patch.DataWindow.cpp" />
+    <ClCompile Include="Src\Patches\CKPE.SkyrimSE.Patch.DeferredDlg.cpp" />
+    <ClCompile Include="Src\Patches\CKPE.SkyrimSE.Patch.DisableAssertion.cpp" />
+    <ClCompile Include="Src\Patches\CKPE.SkyrimSE.Patch.EnableGameButtonToVC.cpp" />
+    <ClCompile Include="Src\Patches\CKPE.SkyrimSE.Patch.EnableStateParentWorkaround.cpp" />
+    <ClCompile Include="Src\Patches\CKPE.SkyrimSE.Patch.Facegen.cpp" />
+    <ClCompile Include="Src\Patches\CKPE.SkyrimSE.Patch.FixActorDlg.cpp" />
+    <ClCompile Include="Src\Patches\CKPE.SkyrimSE.Patch.FixBGSEntryPointFunctionDataTwoValue.cpp" />
+    <ClCompile Include="Src\Patches\CKPE.SkyrimSE.Patch.FixBrightLightColor.cpp" />
+    <ClCompile Include="Src\Patches\CKPE.SkyrimSE.Patch.FixBSShadowDirectionalLight.cpp" />
+    <ClCompile Include="Src\Patches\CKPE.SkyrimSE.Patch.FixCellViewObjectList.cpp" />
+    <ClCompile Include="Src\Patches\CKPE.SkyrimSE.Patch.FixClassDlg.cpp" />
+    <ClCompile Include="Src\Patches\CKPE.SkyrimSE.Patch.FixCrashDuplicateForm.cpp" />
+    <ClCompile Include="Src\Patches\CKPE.SkyrimSE.Patch.FixCrashInArmorAddon.cpp" />
+    <ClCompile Include="Src\Patches\CKPE.SkyrimSE.Patch.FixCrashLightingShader.cpp" />
+    <ClCompile Include="Src\Patches\CKPE.SkyrimSE.Patch.FixCrashMakeXYZCircles.cpp" />
+    <ClCompile Include="Src\Patches\CKPE.SkyrimSE.Patch.FixCrashPluginTXT.cpp" />
+    <ClCompile Include="Src\Patches\CKPE.SkyrimSE.Patch.FixCrashTabControl.cpp" />
+    <ClCompile Include="Src\Patches\CKPE.SkyrimSE.Patch.FixDataDlgWithPluginTXT.cpp" />
+    <ClCompile Include="Src\Patches\CKPE.SkyrimSE.Patch.FixDialogueBranch.cpp" />
+    <ClCompile Include="Src\Patches\CKPE.SkyrimSE.Patch.FixFileInUse.cpp" />
+    <ClCompile Include="Src\Patches\CKPE.SkyrimSE.Patch.FixFormIDsInLoadFile.cpp" />
+    <ClCompile Include="Src\Patches\CKPE.SkyrimSE.Patch.FixIconsScriptProp.cpp" />
+    <ClCompile Include="Src\Patches\CKPE.SkyrimSE.Patch.FixIntersectionTriangle.cpp" />
+    <ClCompile Include="Src\Patches\CKPE.SkyrimSE.Patch.FixLoadArchiveActivePlugin.cpp" />
+    <ClCompile Include="Src\Patches\CKPE.SkyrimSE.Patch.FixLoadMore32KAnimation.cpp" />
+    <ClCompile Include="Src\Patches\CKPE.SkyrimSE.Patch.FixMemoryLeakActorDlg.cpp" />
+    <ClCompile Include="Src\Patches\CKPE.SkyrimSE.Patch.FixMoveToTopic.cpp" />
+    <ClCompile Include="Src\Patches\CKPE.SkyrimSE.Patch.FixMusicTrackForm.cpp" />
+    <ClCompile Include="Src\Patches\CKPE.SkyrimSE.Patch.FixNiSkinInstance.cpp" />
+    <ClCompile Include="Src\Patches\CKPE.SkyrimSE.Patch.FixObjectPalette.cpp" />
+    <ClCompile Include="Src\Patches\CKPE.SkyrimSE.Patch.FixParamsATXT.cpp" />
+    <ClCompile Include="Src\Patches\CKPE.SkyrimSE.Patch.FixParamsVTXT.cpp" />
+    <ClCompile Include="Src\Patches\CKPE.SkyrimSE.Patch.FixRaceDlg.cpp" />
+    <ClCompile Include="Src\Patches\CKPE.SkyrimSE.Patch.FixRecordSoundCapture.cpp" />
+    <ClCompile Include="Src\Patches\CKPE.SkyrimSE.Patch.FixRemoteDesktop.cpp" />
+    <ClCompile Include="Src\Patches\CKPE.SkyrimSE.Patch.FixRenderPass.cpp" />
+    <ClCompile Include="Src\Patches\CKPE.SkyrimSE.Patch.FixReverbParameters.cpp" />
+    <ClCompile Include="Src\Patches\CKPE.SkyrimSE.Patch.FixSelectedPackageData.cpp" />
+    <ClCompile Include="Src\Patches\CKPE.SkyrimSE.Patch.FixSpellDlg.cpp" />
+    <ClCompile Include="Src\Patches\CKPE.SkyrimSE.Patch.FixSpellEffectsDuration.cpp" />
+    <ClCompile Include="Src\Patches\CKPE.SkyrimSE.Patch.FixUnableToFindVariable.cpp" />
+    <ClCompile Include="Src\Patches\CKPE.SkyrimSE.Patch.FixVertexNormals.cpp" />
+    <ClCompile Include="Src\Patches\CKPE.SkyrimSE.Patch.FixWaterOrtho.cpp" />
+    <ClCompile Include="Src\Patches\CKPE.SkyrimSE.Patch.FixWaterType.cpp" />
+    <ClCompile Include="Src\Patches\CKPE.SkyrimSE.Patch.FlowChartX.cpp" />
+    <ClCompile Include="Src\Patches\CKPE.SkyrimSE.Patch.IgnoreGroundHeightTest.cpp" />
+    <ClCompile Include="Src\Patches\CKPE.SkyrimSE.Patch.IncreaseMaximumNavmesh.cpp" />
+    <ClCompile Include="Src\Patches\CKPE.SkyrimSE.Patch.LipGen.cpp" />
+    <ClCompile Include="Src\Patches\CKPE.SkyrimSE.Patch.LoadDDSFile.cpp" />
+    <ClCompile Include="Src\Patches\CKPE.SkyrimSE.Patch.LoadOptimization.cpp" />
+    <ClCompile Include="Src\Patches\CKPE.SkyrimSE.Patch.MainWindow.cpp" />
+    <ClCompile Include="Src\Patches\CKPE.SkyrimSE.Patch.MemoryLeakBSString.cpp" />
+    <ClCompile Include="Src\Patches\CKPE.SkyrimSE.Patch.MemoryLeakInPreviewWindow.cpp" />
+    <ClCompile Include="Src\Patches\CKPE.SkyrimSE.Patch.MemoryManager.cpp" />
+    <ClCompile Include="Src\Patches\CKPE.SkyrimSE.Patch.MiscMessages.cpp" />
+    <ClCompile Include="Src\Patches\CKPE.SkyrimSE.Patch.ModernThemePatchAdditional.cpp" />
+    <ClCompile Include="Src\Patches\CKPE.SkyrimSE.Patch.NavMeshInfoMap.cpp" />
+    <ClCompile Include="Src\Patches\CKPE.SkyrimSE.Patch.NavMeshPseudoDelete.cpp" />
+    <ClCompile Include="Src\Patches\CKPE.SkyrimSE.Patch.NavMeshWindow.cpp" />
+    <ClCompile Include="Src\Patches\CKPE.SkyrimSE.Patch.NewFormat171.cpp" />
+    <ClCompile Include="Src\Patches\CKPE.SkyrimSE.Patch.NiCollisionObjectClonedWarning.cpp" />
+    <ClCompile Include="Src\Patches\CKPE.SkyrimSE.Patch.ObjectWindow.cpp" />
+    <ClCompile Include="Src\Patches\CKPE.SkyrimSE.Patch.PapyrusEditorLimit.cpp" />
+    <ClCompile Include="Src\Patches\CKPE.SkyrimSE.Patch.ProgressWindow.cpp" />
+    <ClCompile Include="Src\Patches\CKPE.SkyrimSE.Patch.ReEnableFog.cpp" />
+    <ClCompile Include="Src\Patches\CKPE.SkyrimSE.Patch.ReEnableLandShadows.cpp" />
+    <ClCompile Include="Src\Patches\CKPE.SkyrimSE.Patch.RefLinkGeometryHangWorkaround.cpp" />
+    <ClCompile Include="Src\Patches\CKPE.SkyrimSE.Patch.RemoveUselessMessages.cpp" />
+    <ClCompile Include="Src\Patches\CKPE.SkyrimSE.Patch.RenameCreationKitApp.cpp" />
+    <ClCompile Include="Src\Patches\CKPE.SkyrimSE.Patch.RenderWindow.cpp" />
+    <ClCompile Include="Src\Patches\CKPE.SkyrimSE.Patch.RenderWindow60FPS.cpp" />
+    <ClCompile Include="Src\Patches\CKPE.SkyrimSE.Patch.ResponseIgnoreMax.cpp" />
+    <ClCompile Include="Src\Patches\CKPE.SkyrimSE.Patch.RuntimeOptimization.cpp" />
+    <ClCompile Include="Src\Patches\CKPE.SkyrimSE.Patch.ShowReloadShadersAlways.cpp" />
+    <ClCompile Include="Src\Patches\CKPE.SkyrimSE.Patch.SkipTopicInfoValidation.cpp" />
+    <ClCompile Include="Src\Patches\CKPE.SkyrimSE.Patch.SpellEnableCastingAndDeliveryAlways.cpp" />
+    <ClCompile Include="Src\Patches\CKPE.SkyrimSE.Patch.StableSortForPerks.cpp" />
+    <ClCompile Include="Src\Patches\CKPE.SkyrimSE.Patch.TESDataHandlerHook.cpp" />
+    <ClCompile Include="Src\Patches\CKPE.SkyrimSE.Patch.TESModelTextureSwapCorrectlyLoad.cpp" />
+    <ClCompile Include="Src\Patches\CKPE.SkyrimSE.Patch.TESParameters_CTDA.cpp" />
+    <ClCompile Include="Src\Patches\CKPE.SkyrimSE.Patch.UIHotkeys.cpp" />
+    <ClCompile Include="Src\Patches\CKPE.SkyrimSE.Patch.UnEquipSound.cpp" />
+    <ClCompile Include="Src\Patches\CKPE.SkyrimSE.Patch.Unicode.cpp" />
+    <ClCompile Include="Src\Patches\CKPE.SkyrimSE.Patch.UpdateUIWhenFogToggled.cpp" />
+    <ClCompile Include="Src\Patches\CKPE.SkyrimSE.Patch.VersionControlMergeWorkaround.cpp" />
+    <ClCompile Include="Src\Patches\CKPE.SkyrimSE.Patch.WeaponCriticalEffect.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="..\Dependencies\DirectXTex\include\ScreenGrab11.h" />
+    <ClInclude Include="Include\CKPE.SkyrimSE.D3D11ImagespaceAA.h" />
+    <ClInclude Include="Include\CKPE.SkyrimSE.D3D11Shaders.h" />
+    <ClInclude Include="Include\CKPE.SkyrimSE.Runner.h" />
+    <ClInclude Include="Include\CKPE.SkyrimSE.VersionLists.h" />
+    <ClInclude Include="Include\EditorAPI\BaseFormComponent.h" />
+    <ClInclude Include="Include\EditorAPI\BGSClasses.h" />
+    <ClInclude Include="Include\EditorAPI\BGSLocalizedString.h" />
+    <ClInclude Include="Include\EditorAPI\BGSPickHandler.h" />
+    <ClInclude Include="Include\EditorAPI\BGSPrimitive.h" />
+    <ClInclude Include="Include\EditorAPI\BGSRenderWindow.h" />
+    <ClInclude Include="Include\EditorAPI\BGSRenderWindowCamera.h" />
+    <ClInclude Include="Include\EditorAPI\BSDynamicTriShape.h" />
+    <ClInclude Include="Include\EditorAPI\BSEffectShaderMaterial.h" />
+    <ClInclude Include="Include\EditorAPI\BSEntryString.h" />
+    <ClInclude Include="Include\EditorAPI\BSExtraData.h" />
+    <ClInclude Include="Include\EditorAPI\BSFadeNode.h" />
+    <ClInclude Include="Include\EditorAPI\BSFile.h" />
+    <ClInclude Include="Include\EditorAPI\BSFixedString.h" />
+    <ClInclude Include="Include\EditorAPI\BSGeometry.h" />
+    <ClInclude Include="Include\EditorAPI\BSGraphicsRenderTargetManager.h" />
+    <ClInclude Include="Include\EditorAPI\BSGraphicsTypes.h" />
+    <ClInclude Include="Include\EditorAPI\BSHandleRefObject.h" />
+    <ClInclude Include="Include\EditorAPI\BSLines.h" />
+    <ClInclude Include="Include\EditorAPI\BSLock.h" />
+    <ClInclude Include="Include\EditorAPI\BSOcclusionPlane.h" />
+    <ClInclude Include="Include\EditorAPI\BSPointerHandleManager.h" />
+    <ClInclude Include="Include\EditorAPI\BSReadWriteLock.h" />
+    <ClInclude Include="Include\EditorAPI\BSResources.h" />
+    <ClInclude Include="Include\EditorAPI\BSShaderMaterial.h" />
+    <ClInclude Include="Include\EditorAPI\BSShaderProperty.h" />
+    <ClInclude Include="Include\EditorAPI\BSShaderResourceManager.h" />
+    <ClInclude Include="Include\EditorAPI\BSSpinLock.h" />
+    <ClInclude Include="Include\EditorAPI\BSString.h" />
+    <ClInclude Include="Include\EditorAPI\BSStringCache.h" />
+    <ClInclude Include="Include\EditorAPI\BSSystemFile.h" />
+    <ClInclude Include="Include\EditorAPI\BSTArray.h" />
+    <ClInclude Include="Include\EditorAPI\BSTList.h" />
+    <ClInclude Include="Include\EditorAPI\BSTriShape.h" />
+    <ClInclude Include="Include\EditorAPI\Forms\BGSFootstepSet.h" />
+    <ClInclude Include="Include\EditorAPI\Forms\BGSImpactData.h" />
+    <ClInclude Include="Include\EditorAPI\Forms\BGSImpactDataSet.h" />
+    <ClInclude Include="Include\EditorAPI\Forms\BGSKeyword.h" />
+    <ClInclude Include="Include\EditorAPI\Forms\BGSLocationRefType.h" />
+    <ClInclude Include="Include\EditorAPI\Forms\BGSMaterialType.h" />
+    <ClInclude Include="Include\EditorAPI\Forms\BGSSounds.h" />
+    <ClInclude Include="Include\EditorAPI\Forms\BGSVoiceType.h" />
+    <ClInclude Include="Include\EditorAPI\Forms\TESForm.h" />
+    <ClInclude Include="Include\EditorAPI\Forms\TESLandTexture.h" />
+    <ClInclude Include="Include\EditorAPI\Forms\TESObjectCELL.h" />
+    <ClInclude Include="Include\EditorAPI\Forms\TESObjectLAND.h" />
+    <ClInclude Include="Include\EditorAPI\Forms\TESObjectLIGH.h" />
+    <ClInclude Include="Include\EditorAPI\Forms\TESObjectREFR.h" />
+    <ClInclude Include="Include\EditorAPI\Forms\TESTopic.h" />
+    <ClInclude Include="Include\EditorAPI\Forms\TESTopicInfo.h" />
+    <ClInclude Include="Include\EditorAPI\Forms\TESWaterForm.h" />
+    <ClInclude Include="Include\EditorAPI\NiAPI\NiFlags.h" />
+    <ClInclude Include="Include\EditorAPI\NiAPI\NiTObjectArray.h" />
+    <ClInclude Include="Include\EditorAPI\NiAPI\NiAVObject.h" />
+    <ClInclude Include="Include\EditorAPI\NiAPI\NiCollisionUtils.h" />
+    <ClInclude Include="Include\EditorAPI\NiAPI\NiColor.h" />
+    <ClInclude Include="Include\EditorAPI\NiAPI\NiMatrix.h" />
+    <ClInclude Include="Include\EditorAPI\NiAPI\NiMemoryManager.h" />
+    <ClInclude Include="Include\EditorAPI\NiAPI\NiNode.h" />
+    <ClInclude Include="Include\EditorAPI\NiAPI\NiObject.h" />
+    <ClInclude Include="Include\EditorAPI\NiAPI\NiObjectNET.h" />
+    <ClInclude Include="Include\EditorAPI\NiAPI\NiPick.h" />
+    <ClInclude Include="Include\EditorAPI\NiAPI\NiPoint.h" />
+    <ClInclude Include="Include\EditorAPI\NiAPI\NiPointer.h" />
+    <ClInclude Include="Include\EditorAPI\NiAPI\NiProperty.h" />
+    <ClInclude Include="Include\EditorAPI\NiAPI\NiRefObject.h" />
+    <ClInclude Include="Include\EditorAPI\NiAPI\NiRTTI.h" />
+    <ClInclude Include="Include\EditorAPI\NiAPI\NiSkinInstance.h" />
+    <ClInclude Include="Include\EditorAPI\NiAPI\NiSourceTexture.h" />
+    <ClInclude Include="Include\EditorAPI\NiAPI\NiTexture.h" />
+    <ClInclude Include="Include\EditorAPI\NiAPI\NiTMap.h" />
+    <ClInclude Include="Include\EditorAPI\NiAPI\NiTransform.h" />
+    <ClInclude Include="Include\EditorAPI\NiAPI\NiTSimpleArray.h" />
+    <ClInclude Include="Include\EditorAPI\NiAPI\NiTypes.h" />
+    <ClInclude Include="Include\EditorAPI\TESDataHandler.h" />
+    <ClInclude Include="Include\EditorAPI\TESDialogSpell.h" />
+    <ClInclude Include="Include\EditorAPI\TESFile.h" />
+    <ClInclude Include="Include\EditorAPI\TESFullName.h" />
+    <ClInclude Include="Include\EditorAPI\TESWater.h" />
+    <ClInclude Include="Include\Patches\CKPE.SkyrimSE.Patch.AddChangeRef.h" />
+    <ClInclude Include="Include\Patches\CKPE.SkyrimSE.Patch.AllowCreateBitArray.h" />
+    <ClInclude Include="Include\Patches\CKPE.SkyrimSE.Patch.AllowMultipleWindowAndMaster.h" />
+    <ClInclude Include="Include\Patches\CKPE.SkyrimSE.Patch.AllowPlayerKnowsCondition.h" />
+    <ClInclude Include="Include\Patches\CKPE.SkyrimSE.Patch.AllowSaveESMandMasterESP.h" />
+    <ClInclude Include="Include\Patches\CKPE.SkyrimSE.Patch.AlteredFormList.h" />
+    <ClInclude Include="Include\Patches\CKPE.SkyrimSE.Patch.BGSPerkRankArray.h" />
+    <ClInclude Include="Include\Patches\CKPE.SkyrimSE.Patch.BNetConvertUnicodeString.h" />
+    <ClInclude Include="Include\Patches\CKPE.SkyrimSE.Patch.BNetUploadWindow.h" />
+    <ClInclude Include="Include\Patches\CKPE.SkyrimSE.Patch.BrokenTerrainEditDlg.h" />
+    <ClInclude Include="Include\Patches\CKPE.SkyrimSE.Patch.BSArchiveManager.h" />
+    <ClInclude Include="Include\Patches\CKPE.SkyrimSE.Patch.BSPointerHandleManager.h" />
+    <ClInclude Include="Include\Patches\CKPE.SkyrimSE.Patch.CellViewWindow.h" />
+    <ClInclude Include="Include\Patches\CKPE.SkyrimSE.Patch.CheckD3D11.h" />
+    <ClInclude Include="Include\Patches\CKPE.SkyrimSE.Patch.CheckTextureInMaterial.h" />
+    <ClInclude Include="Include\Patches\CKPE.SkyrimSE.Patch.ChooseSoundFile.h" />
+    <ClInclude Include="Include\Patches\CKPE.SkyrimSE.Patch.Console.h" />
+    <ClInclude Include="Include\Patches\CKPE.SkyrimSE.Patch.CrashAfterMultipleMastersWarning.h" />
+    <ClInclude Include="Include\Patches\CKPE.SkyrimSE.Patch.CrashDump.h" />
+    <ClInclude Include="Include\Patches\CKPE.SkyrimSE.Patch.CrashDuplicateWorldspace.h" />
+    <ClInclude Include="Include\Patches\CKPE.SkyrimSE.Patch.CrashFlowChartX.h" />
+    <ClInclude Include="Include\Patches\CKPE.SkyrimSE.Patch.CrashFootstepSetRemove.h" />
+    <ClInclude Include="Include\Patches\CKPE.SkyrimSE.Patch.CrashHairKS.h" />
+    <ClInclude Include="Include\Patches\CKPE.SkyrimSE.Patch.CrashInvalidStrings.h" />
+    <ClInclude Include="Include\Patches\CKPE.SkyrimSE.Patch.CrashInventoryIterators.h" />
+    <ClInclude Include="Include\Patches\CKPE.SkyrimSE.Patch.CrashMergeForms.h" />
+    <ClInclude Include="Include\Patches\CKPE.SkyrimSE.Patch.CrashMHDTMoreThan70.h" />
+    <ClInclude Include="Include\Patches\CKPE.SkyrimSE.Patch.CrashNullptrDXGISurface.h" />
+    <ClInclude Include="Include\Patches\CKPE.SkyrimSE.Patch.CrashNullptrFaceGen.h" />
+    <ClInclude Include="Include\Patches\CKPE.SkyrimSE.Patch.CrashSortFunc.h" />
+    <ClInclude Include="Include\Patches\CKPE.SkyrimSE.Patch.CrashTestRadius.h" />
+    <ClInclude Include="Include\Patches\CKPE.SkyrimSE.Patch.CrashUploadBNetModWithArchive.h" />
+    <ClInclude Include="Include\Patches\CKPE.SkyrimSE.Patch.CrashUsingMore16NPCForFaceGen.h" />
+    <ClInclude Include="Include\Patches\CKPE.SkyrimSE.Patch.D3D11.h" />
+    <ClInclude Include="Include\Patches\CKPE.SkyrimSE.Patch.DataWindow.h" />
+    <ClInclude Include="Include\Patches\CKPE.SkyrimSE.Patch.DeferredDlg.h" />
+    <ClInclude Include="Include\Patches\CKPE.SkyrimSE.Patch.DisableAssertion.h" />
+    <ClInclude Include="Include\Patches\CKPE.SkyrimSE.Patch.EnableGameButtonToVC.h" />
+    <ClInclude Include="Include\Patches\CKPE.SkyrimSE.Patch.EnableStateParentWorkaround.h" />
+    <ClInclude Include="Include\Patches\CKPE.SkyrimSE.Patch.Facegen.h" />
+    <ClInclude Include="Include\Patches\CKPE.SkyrimSE.Patch.FixActorDlg.h" />
+    <ClInclude Include="Include\Patches\CKPE.SkyrimSE.Patch.FixBGSEntryPointFunctionDataTwoValue.h" />
+    <ClInclude Include="Include\Patches\CKPE.SkyrimSE.Patch.FixBrightLightColor.h" />
+    <ClInclude Include="Include\Patches\CKPE.SkyrimSE.Patch.FixBSShadowDirectionalLight.h" />
+    <ClInclude Include="Include\Patches\CKPE.SkyrimSE.Patch.FixCellViewObjectList.h" />
+    <ClInclude Include="Include\Patches\CKPE.SkyrimSE.Patch.FixClassDlg.h" />
+    <ClInclude Include="Include\Patches\CKPE.SkyrimSE.Patch.FixCrashDuplicateForm.h" />
+    <ClInclude Include="Include\Patches\CKPE.SkyrimSE.Patch.FixCrashInArmorAddon.h" />
+    <ClInclude Include="Include\Patches\CKPE.SkyrimSE.Patch.FixCrashLightingShader.h" />
+    <ClInclude Include="Include\Patches\CKPE.SkyrimSE.Patch.FixCrashMakeXYZCircles.h" />
+    <ClInclude Include="Include\Patches\CKPE.SkyrimSE.Patch.FixCrashPluginTXT.h" />
+    <ClInclude Include="Include\Patches\CKPE.SkyrimSE.Patch.FixCrashTabControl.h" />
+    <ClInclude Include="Include\Patches\CKPE.SkyrimSE.Patch.FixDataDlgWithPluginTXT.h" />
+    <ClInclude Include="Include\Patches\CKPE.SkyrimSE.Patch.FixDialogueBranch.h" />
+    <ClInclude Include="Include\Patches\CKPE.SkyrimSE.Patch.FixFileInUse.h" />
+    <ClInclude Include="Include\Patches\CKPE.SkyrimSE.Patch.FixFormIDsInLoadFile.h" />
+    <ClInclude Include="Include\Patches\CKPE.SkyrimSE.Patch.FixIconsScriptProp.h" />
+    <ClInclude Include="Include\Patches\CKPE.SkyrimSE.Patch.FixIntersectionTriangle.h" />
+    <ClInclude Include="Include\Patches\CKPE.SkyrimSE.Patch.FixLoadArchiveActivePlugin.h" />
+    <ClInclude Include="Include\Patches\CKPE.SkyrimSE.Patch.FixLoadMore32KAnimation.h" />
+    <ClInclude Include="Include\Patches\CKPE.SkyrimSE.Patch.FixMemoryLeakActorDlg.h" />
+    <ClInclude Include="Include\Patches\CKPE.SkyrimSE.Patch.FixMoveToTopic.h" />
+    <ClInclude Include="Include\Patches\CKPE.SkyrimSE.Patch.FixMusicTrackForm.h" />
+    <ClInclude Include="Include\Patches\CKPE.SkyrimSE.Patch.FixNiSkinInstance.h" />
+    <ClInclude Include="Include\Patches\CKPE.SkyrimSE.Patch.FixObjectPalette.h" />
+    <ClInclude Include="Include\Patches\CKPE.SkyrimSE.Patch.FixParamsATXT.h" />
+    <ClInclude Include="Include\Patches\CKPE.SkyrimSE.Patch.FixParamsVTXT.h" />
+    <ClInclude Include="Include\Patches\CKPE.SkyrimSE.Patch.FixRaceDlg.h" />
+    <ClInclude Include="Include\Patches\CKPE.SkyrimSE.Patch.FixRecordSoundCapture.h" />
+    <ClInclude Include="Include\Patches\CKPE.SkyrimSE.Patch.FixRemoteDesktop.h" />
+    <ClInclude Include="Include\Patches\CKPE.SkyrimSE.Patch.FixRenderPass.h" />
+    <ClInclude Include="Include\Patches\CKPE.SkyrimSE.Patch.FixReverbParameters.h" />
+    <ClInclude Include="Include\Patches\CKPE.SkyrimSE.Patch.FixSelectedPackageData.h" />
+    <ClInclude Include="Include\Patches\CKPE.SkyrimSE.Patch.FixSpellDlg.h" />
+    <ClInclude Include="Include\Patches\CKPE.SkyrimSE.Patch.FixSpellEffectsDuration.h" />
+    <ClInclude Include="Include\Patches\CKPE.SkyrimSE.Patch.FixUnableToFindVariable.h" />
+    <ClInclude Include="Include\Patches\CKPE.SkyrimSE.Patch.FixVertexNormals.h" />
+    <ClInclude Include="Include\Patches\CKPE.SkyrimSE.Patch.FixWaterOrtho.h" />
+    <ClInclude Include="Include\Patches\CKPE.SkyrimSE.Patch.FixWaterType.h" />
+    <ClInclude Include="Include\Patches\CKPE.SkyrimSE.Patch.FlowChartX.h" />
+    <ClInclude Include="Include\Patches\CKPE.SkyrimSE.Patch.IgnoreGroundHeightTest.h" />
+    <ClInclude Include="Include\Patches\CKPE.SkyrimSE.Patch.IncreaseMaximumNavmesh.h" />
+    <ClInclude Include="Include\Patches\CKPE.SkyrimSE.Patch.LipGen.h" />
+    <ClInclude Include="Include\Patches\CKPE.SkyrimSE.Patch.LoadDDSFile.h" />
+    <ClInclude Include="Include\Patches\CKPE.SkyrimSE.Patch.LoadOptimization.h" />
+    <ClInclude Include="Include\Patches\CKPE.SkyrimSE.Patch.MainWindow.h" />
+    <ClInclude Include="Include\Patches\CKPE.SkyrimSE.Patch.MemoryLeakBSString.h" />
+    <ClInclude Include="Include\Patches\CKPE.SkyrimSE.Patch.MemoryLeakInPreviewWindow.h" />
+    <ClInclude Include="Include\Patches\CKPE.SkyrimSE.Patch.MemoryManager.h" />
+    <ClInclude Include="Include\Patches\CKPE.SkyrimSE.Patch.MiscMessages.h" />
+    <ClInclude Include="Include\Patches\CKPE.SkyrimSE.Patch.ModernThemePatchAdditional.h" />
+    <ClInclude Include="Include\Patches\CKPE.SkyrimSE.Patch.NavMeshInfoMap.h" />
+    <ClInclude Include="Include\Patches\CKPE.SkyrimSE.Patch.NavMeshPseudoDelete.h" />
+    <ClInclude Include="Include\Patches\CKPE.SkyrimSE.Patch.NavMeshWindow.h" />
+    <ClInclude Include="Include\Patches\CKPE.SkyrimSE.Patch.NewFormat171.h" />
+    <ClInclude Include="Include\Patches\CKPE.SkyrimSE.Patch.NiCollisionObjectClonedWarning.h" />
+    <ClInclude Include="Include\Patches\CKPE.SkyrimSE.Patch.ObjectWindow.h" />
+    <ClInclude Include="Include\Patches\CKPE.SkyrimSE.Patch.PapyrusEditorLimit.h" />
+    <ClInclude Include="Include\Patches\CKPE.SkyrimSE.Patch.ProgressWindow.h" />
+    <ClInclude Include="Include\Patches\CKPE.SkyrimSE.Patch.ReEnableFog.h" />
+    <ClInclude Include="Include\Patches\CKPE.SkyrimSE.Patch.ReEnableLandShadows.h" />
+    <ClInclude Include="Include\Patches\CKPE.SkyrimSE.Patch.RefLinkGeometryHangWorkaround.h" />
+    <ClInclude Include="Include\Patches\CKPE.SkyrimSE.Patch.RemoveUselessMessages.h" />
+    <ClInclude Include="Include\Patches\CKPE.SkyrimSE.Patch.RenameCreationKitApp.h" />
+    <ClInclude Include="Include\Patches\CKPE.SkyrimSE.Patch.RenderWindow.h" />
+    <ClInclude Include="Include\Patches\CKPE.SkyrimSE.Patch.RenderWindow60FPS.h" />
+    <ClInclude Include="Include\Patches\CKPE.SkyrimSE.Patch.ResponseIgnoreMax.h" />
+    <ClInclude Include="Include\Patches\CKPE.SkyrimSE.Patch.RuntimeOptimization.h" />
+    <ClInclude Include="Include\Patches\CKPE.SkyrimSE.Patch.ShowReloadShadersAlways.h" />
+    <ClInclude Include="Include\Patches\CKPE.SkyrimSE.Patch.SkipTopicInfoValidation.h" />
+    <ClInclude Include="Include\Patches\CKPE.SkyrimSE.Patch.SpellEnableCastingAndDeliveryAlways.h" />
+    <ClInclude Include="Include\Patches\CKPE.SkyrimSE.Patch.StableSortForPerks.h" />
+    <ClInclude Include="Include\Patches\CKPE.SkyrimSE.Patch.TESDataHandlerHook.h" />
+    <ClInclude Include="Include\Patches\CKPE.SkyrimSE.Patch.TESModelTextureSwapCorrectlyLoad.h" />
+    <ClInclude Include="Include\Patches\CKPE.SkyrimSE.Patch.TESParameters_CTDA.h" />
+    <ClInclude Include="Include\Patches\CKPE.SkyrimSE.Patch.UIHotkeys.h" />
+    <ClInclude Include="Include\Patches\CKPE.SkyrimSE.Patch.UnEquipSound.h" />
+    <ClInclude Include="Include\Patches\CKPE.SkyrimSE.Patch.Unicode.h" />
+    <ClInclude Include="Include\Patches\CKPE.SkyrimSE.Patch.UpdateUIWhenFogToggled.h" />
+    <ClInclude Include="Include\Patches\CKPE.SkyrimSE.Patch.VersionControlMergeWorkaround.h" />
+    <ClInclude Include="Include\Patches\CKPE.SkyrimSE.Patch.WeaponCriticalEffect.h" />
+    <ClInclude Include="resource.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <ResourceCompile Include="resource.rc" />
+    <ResourceCompile Include="resource_version.rc" />
+  </ItemGroup>
+  <ItemGroup>
+    <Text Include="build_version.txt" />
+  </ItemGroup>
+  <ItemGroup>
+    <FxCompile Include="..\Shaders\FXAA_PS.hlsl">
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Pixel</ShaderType>
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Release-NoAVX2|x64'">Pixel</ShaderType>
+      <ShaderModel Condition="'$(Configuration)|$(Platform)'=='Release|x64'">5.0</ShaderModel>
+      <ShaderModel Condition="'$(Configuration)|$(Platform)'=='Release-NoAVX2|x64'">5.0</ShaderModel>
+    </FxCompile>
+    <FxCompile Include="..\Shaders\FXAA_VS.hlsl">
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Vertex</ShaderType>
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Release-NoAVX2|x64'">Vertex</ShaderType>
+      <ShaderModel Condition="'$(Configuration)|$(Platform)'=='Release|x64'">5.0</ShaderModel>
+      <ShaderModel Condition="'$(Configuration)|$(Platform)'=='Release-NoAVX2|x64'">5.0</ShaderModel>
+    </FxCompile>
+    <FxCompile Include="..\Shaders\TAA_PS.hlsl">
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Pixel</ShaderType>
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Release-NoAVX2|x64'">Pixel</ShaderType>
+      <ShaderModel Condition="'$(Configuration)|$(Platform)'=='Release|x64'">5.0</ShaderModel>
+      <ShaderModel Condition="'$(Configuration)|$(Platform)'=='Release-NoAVX2|x64'">5.0</ShaderModel>
+    </FxCompile>
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Label="ExtensionTargets">
+  </ImportGroup>
+</Project>

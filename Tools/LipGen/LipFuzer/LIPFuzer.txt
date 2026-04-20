@@ -1,0 +1,14 @@
+LIPFuzer [-s srcDir] [-d dstDir] [-a audioExt] [-l lipExt] [-f fuzedExt] [--norec] [-u] [-i inclFilter [-i inclFilter]] [-e exclFilter [-e exclFilter]] [-v verbosity]
+        srcDir     - Directory containing LIP and Audio files to fuze. Default=.
+        dstDir     - Destination directory for fuzed files. Default=.
+        audioExt   - File extension for audio files to be fuzed. Default=xwm
+        lipExt     - File extension for lip files to be fuzed. Default=lip
+        fuzedExt   - File extension for the fuzed output files. Default=fuz
+        --norec    - Process the first directory level only, do not recurse. Default behavior is to recurse.
+        -u         - Unfuze files. Produces a lip and audio file for each fuzed file in the source. Default behavior is to fuze.
+        inclFilter - Only fuze filenames containing this substring. Can specify multiple instances of this switch.
+        exclFilter - Do not fuze filenames containing this substring. Can specify multiple instances of this switch. Overrides inclFilter.
+        verbosity  - One of the following integers. Default=1
+                0 = Errors only.
+                1 = Errors & warnings only.
+                2 = Errors, warnings, & messages.

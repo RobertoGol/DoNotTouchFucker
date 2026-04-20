@@ -1,0 +1,278 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Release-NoAVX2|x64">
+      <Configuration>Release-NoAVX2</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <VCProjectVersion>17.0</VCProjectVersion>
+    <Keyword>Win32Proj</Keyword>
+    <ProjectGuid>{D3C5714A-688F-4D85-964F-712E692EC496}</ProjectGuid>
+    <RootNamespace>CKPESkyrimSE</RootNamespace>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>v143</PlatformToolset>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <CharacterSet>MultiByte</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release-NoAVX2|x64'" Label="Configuration">
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>v143</PlatformToolset>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <CharacterSet>MultiByte</CharacterSet>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="ExtensionSettings">
+  </ImportGroup>
+  <ImportGroup Label="Shared">
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Condition="'$(Configuration)|$(Platform)'=='Release-NoAVX2|x64'" Label="PropertySheets">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <OutDir>$(SolutionDir)$(Platform)\</OutDir>
+    <IntDir>$(SolutionDir)$(Platform)\$(ProjectName)\$(Configuration)\</IntDir>
+    <IncludePath>$(SolutionDir)Dependencies\DirectXTex\include;$(SolutionDir)CKPE\Include;$(SolutionDir)CKPE.Common\Include;$(SolutionDir)Dependencies\zydis\msvc;$(SolutionDir)Dependencies\zydis\include;$(SolutionDir)Dependencies\toml11\include;$(SolutionDir)Dependencies\vmm\include;$(SolutionDir)Dependencies\jDialogs\include;$(SolutionDir)Dependencies\mzip\src;$(SolutionDir)CKPE.Common;$(IncludePath)</IncludePath>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release-NoAVX2|x64'">
+    <OutDir>$(SolutionDir)$(Platform)\</OutDir>
+    <IntDir>$(SolutionDir)$(Platform)\$(ProjectName)\$(Configuration)\</IntDir>
+    <IncludePath>$(SolutionDir)Dependencies\DirectXTex\include;$(SolutionDir)CKPE\Include;$(SolutionDir)CKPE.Common\Include;$(SolutionDir)Dependencies\zydis\msvc;$(SolutionDir)Dependencies\zydis\include;$(SolutionDir)Dependencies\toml11\include;$(SolutionDir)Dependencies\vmm\include;$(SolutionDir)Dependencies\jDialogs\include;$(SolutionDir)Dependencies\mzip\src;$(SolutionDir)CKPE.Common;$(IncludePath)</IncludePath>
+  </PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <SDLCheck>true</SDLCheck>
+      <PreprocessorDefinitions>NDEBUG;ZYDIS_STATIC_DEFINE;CKPECOMMON_EXPORTS;_WINDOWS;_USRDLL;WIN32_LEAN_AND_MEAN;NOMINMAX;_CRT_SECURE_NO_WARNINGS;CKPE_NO_LOGGER_FUNCTION;VOLTEK_LIB_BUILD;_SILENCE_CXX23_DENORM_DEPRECATION_WARNING;_SILENCE_ALL_CXX23_DEPRECATION_WARNINGS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <PrecompiledHeaderFile>
+      </PrecompiledHeaderFile>
+      <LanguageStandard>stdcpplatest</LanguageStandard>
+      <InlineFunctionExpansion>AnySuitable</InlineFunctionExpansion>
+      <FavorSizeOrSpeed>Speed</FavorSizeOrSpeed>
+      <RuntimeLibrary>MultiThreaded</RuntimeLibrary>
+      <FloatingPointModel>Fast</FloatingPointModel>
+      <CallingConvention>StdCall</CallingConvention>
+      <EnableEnhancedInstructionSet>AdvancedVectorExtensions</EnableEnhancedInstructionSet>
+      <DisableSpecificWarnings>26478;26819;4996;4244;4005;6387;6031;26495</DisableSpecificWarnings>
+      <UseFullPaths>false</UseFullPaths>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+      <OptimizeReferences>true</OptimizeReferences>
+      <GenerateDebugInformation>false</GenerateDebugInformation>
+      <EnableUAC>false</EnableUAC>
+      <AdditionalLibraryDirectories>$(SolutionDir)\Dependencies\DirectXTex\lib;$(SolutionDir)$(Platform);$(SolutionDir)$(Platform)\$(Configuration)\;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalDependencies>CKPE.lib;Shell32.lib;Toml.lib;vmm.lib;libzydis.lib;comctl32.lib;msimg32.lib;uxtheme.lib;gdiplus.lib;shlwapi.lib;dwmapi.lib;dbghelp.lib;libzip.lib;dxgi.lib;d3d11.lib;DirectXTex.lib;d3dcompiler.lib;dxguid.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <StackCommitSize>
+      </StackCommitSize>
+    </Link>
+    <PreBuildEvent>
+      <Command>powershell -ExecutionPolicy Bypass -File "$(SolutionDir)$(ProjectName)\scripts.ps1"</Command>
+    </PreBuildEvent>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release-NoAVX2|x64'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <SDLCheck>true</SDLCheck>
+      <PreprocessorDefinitions>NDEBUG;ZYDIS_STATIC_DEFINE;CKPECOMMON_EXPORTS;_WINDOWS;_USRDLL;WIN32_LEAN_AND_MEAN;NOMINMAX;_CRT_SECURE_NO_WARNINGS;CKPE_NO_LOGGER_FUNCTION;VOLTEK_LIB_BUILD;_SILENCE_CXX23_DENORM_DEPRECATION_WARNING;_SILENCE_ALL_CXX23_DEPRECATION_WARNINGS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <PrecompiledHeaderFile>
+      </PrecompiledHeaderFile>
+      <LanguageStandard>stdcpplatest</LanguageStandard>
+      <InlineFunctionExpansion>AnySuitable</InlineFunctionExpansion>
+      <FavorSizeOrSpeed>Speed</FavorSizeOrSpeed>
+      <RuntimeLibrary>MultiThreaded</RuntimeLibrary>
+      <FloatingPointModel>Fast</FloatingPointModel>
+      <CallingConvention>StdCall</CallingConvention>
+      <EnableEnhancedInstructionSet>StreamingSIMDExtensions2</EnableEnhancedInstructionSet>
+      <DisableSpecificWarnings>26478;26819;4996;4244;4005;6387;6031;26495</DisableSpecificWarnings>
+      <UseFullPaths>false</UseFullPaths>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+      <OptimizeReferences>true</OptimizeReferences>
+      <GenerateDebugInformation>false</GenerateDebugInformation>
+      <EnableUAC>false</EnableUAC>
+      <AdditionalLibraryDirectories>$(SolutionDir)\Dependencies\DirectXTex\lib;$(SolutionDir)$(Platform);$(SolutionDir)$(Platform)\$(Configuration)\;$(SolutionDir)$(Platform)\Release\;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalDependencies>CKPE.lib;Shell32.lib;Toml.lib;vmm.lib;libzydis.lib;comctl32.lib;msimg32.lib;uxtheme.lib;gdiplus.lib;shlwapi.lib;dwmapi.lib;dbghelp.lib;libzip.lib;dxgi.lib;d3d11.lib;DirectXTex.lib;d3dcompiler.lib;dxguid.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <StackCommitSize>
+      </StackCommitSize>
+    </Link>
+    <PreBuildEvent>
+      <Command>powershell -ExecutionPolicy Bypass -File "$(SolutionDir)$(ProjectName)\scripts.ps1"</Command>
+    </PreBuildEvent>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClCompile Include="..\Dependencies\jDialogs\include\jdialogs.cpp" />
+    <ClCompile Include="dllmain.cpp" />
+    <ClCompile Include="Src\CKPE.Common.AboutWindow.cpp" />
+    <ClCompile Include="Src\CKPE.Common.ClassicTheme.cpp" />
+    <ClCompile Include="Src\CKPE.Common.CrashHandler.cpp" />
+    <ClCompile Include="Src\CKPE.Common.CreatePatterns.cpp" />
+    <ClCompile Include="Src\CKPE.Common.D3D11Proxy.cpp" />
+    <ClCompile Include="Src\CKPE.Common.DialogManager.cpp" />
+    <ClCompile Include="Src\CKPE.Common.Docking.cpp" />
+    <ClCompile Include="Src\CKPE.Common.EditorUI.cpp" />
+    <ClCompile Include="Src\CKPE.Common.FormInfoOutputWindow.cpp" />
+    <ClCompile Include="Src\CKPE.Common.Interface.cpp" />
+    <ClCompile Include="Src\CKPE.Common.KillerGuardMalware.cpp" />
+    <ClCompile Include="Src\CKPE.Common.LogWindow.cpp" />
+    <ClCompile Include="Src\CKPE.Common.MemoryManager.cpp" />
+    <ClCompile Include="Src\CKPE.Common.ModernTheme.cpp" />
+    <ClCompile Include="Src\CKPE.Common.Patch.cpp" />
+    <ClCompile Include="Src\CKPE.Common.PatchBaseWindow.cpp" />
+    <ClCompile Include="Src\CKPE.Common.PatchManager.cpp" />
+    <ClCompile Include="Src\CKPE.Common.ProgressTaskBar.cpp" />
+    <ClCompile Include="Src\CKPE.Common.Registry.cpp" />
+    <ClCompile Include="Src\CKPE.Common.Relocator.cpp" />
+    <ClCompile Include="Src\CKPE.Common.RelocatorDB.cpp" />
+    <ClCompile Include="Src\CKPE.Common.RTTI.cpp" />
+    <ClCompile Include="Src\CKPE.Common.RuntimeOptimization.cpp" />
+    <ClCompile Include="Src\CKPE.Common.SafeExit.cpp" />
+    <ClCompile Include="Src\CKPE.Common.SettingCollection.cpp" />
+    <ClCompile Include="Src\CKPE.Common.Threads.cpp" />
+    <ClCompile Include="Src\CKPE.Common.UIBaseWindow.cpp" />
+    <ClCompile Include="Src\CKPE.Common.UICheckBox.cpp" />
+    <ClCompile Include="Src\CKPE.Common.UICheckboxControl.cpp" />
+    <ClCompile Include="Src\CKPE.Common.UIColored.cpp" />
+    <ClCompile Include="Src\CKPE.Common.UIComboBox.cpp" />
+    <ClCompile Include="Src\CKPE.Common.UICustomBox.cpp" />
+    <ClCompile Include="Src\CKPE.Common.UIEditText.cpp" />
+    <ClCompile Include="Src\CKPE.Common.UIGroupBox.cpp" />
+    <ClCompile Include="Src\CKPE.Common.UIHeader.cpp" />
+    <ClCompile Include="Src\CKPE.Common.UIListBox.cpp" />
+    <ClCompile Include="Src\CKPE.Common.UIListView.cpp" />
+    <ClCompile Include="Src\CKPE.Common.UIMDIClient.cpp" />
+    <ClCompile Include="Src\CKPE.Common.UIMemo.cpp" />
+    <ClCompile Include="Src\CKPE.Common.UIMenus.cpp" />
+    <ClCompile Include="Src\CKPE.Common.UIPageControl.cpp" />
+    <ClCompile Include="Src\CKPE.Common.UIPopupMenu.cpp" />
+    <ClCompile Include="Src\CKPE.Common.UIProgressBar.cpp" />
+    <ClCompile Include="Src\CKPE.Common.UIPushButton.cpp" />
+    <ClCompile Include="Src\CKPE.Common.UIRadioButton.cpp" />
+    <ClCompile Include="Src\CKPE.Common.UIRichEdit20.cpp" />
+    <ClCompile Include="Src\CKPE.Common.UIScrollBar.cpp" />
+    <ClCompile Include="Src\CKPE.Common.UIStatusBar.cpp" />
+    <ClCompile Include="Src\CKPE.Common.UITimeOfDay.cpp" />
+    <ClCompile Include="Src\CKPE.Common.UIToolBar.cpp" />
+    <ClCompile Include="Src\CKPE.Common.UITrackBar.cpp" />
+    <ClCompile Include="Src\CKPE.Common.UITreeView.cpp" />
+    <ClCompile Include="Src\CKPE.Common.UIUpDown.cpp" />
+    <ClCompile Include="Src\CKPE.Common.UIVarCommon.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="..\Dependencies\jDialogs\include\jdialogs.h" />
+    <ClInclude Include="Include\CKPE.Common.AboutWindow.h" />
+    <ClInclude Include="Include\CKPE.Common.Docking.h" />
+    <ClInclude Include="Include\CKPE.Common.FormInfoOutputWindow.h" />
+    <ClInclude Include="Include\CKPE.Common.KillerGuardMalware.h" />
+    <ClInclude Include="Include\CKPE.Common.PatchBaseWindow.h" />
+    <ClInclude Include="Include\CKPE.Common.ClassicTheme.h" />
+    <ClInclude Include="Include\CKPE.Common.Common.h" />
+    <ClInclude Include="Include\CKPE.Common.CrashHandler.h" />
+    <ClInclude Include="Include\CKPE.Common.CreatePatterns.h" />
+    <ClInclude Include="Include\CKPE.Common.D3D11Proxy.h" />
+    <ClInclude Include="Include\CKPE.Common.DialogManager.h" />
+    <ClInclude Include="Include\CKPE.Common.EditorUI.h" />
+    <ClInclude Include="Include\CKPE.Common.Interface.h" />
+    <ClInclude Include="Include\CKPE.Common.LogWindow.h" />
+    <ClInclude Include="Include\CKPE.Common.MemoryManager.h" />
+    <ClInclude Include="Include\CKPE.Common.ModernTheme.h" />
+    <ClInclude Include="Include\CKPE.Common.Patch.h" />
+    <ClInclude Include="Include\CKPE.Common.PatchManager.h" />
+    <ClInclude Include="Include\CKPE.Common.ProgressTaskBar.h" />
+    <ClInclude Include="Include\CKPE.Common.Registry.h" />
+    <ClInclude Include="Include\CKPE.Common.Relocator.h" />
+    <ClInclude Include="Include\CKPE.Common.RelocatorDB.h" />
+    <ClInclude Include="Include\CKPE.Common.RTTI.h" />
+    <ClInclude Include="Include\CKPE.Common.RuntimeOptimization.h" />
+    <ClInclude Include="Include\CKPE.Common.Include.h" />
+    <ClInclude Include="Include\CKPE.Common.SafeExit.h" />
+    <ClInclude Include="Include\CKPE.Common.SettingCollection.h" />
+    <ClInclude Include="Include\CKPE.Common.Threads.h" />
+    <ClInclude Include="Include\CKPE.Common.UIBaseWindow.h" />
+    <ClInclude Include="Include\CKPE.Common.UICheckBox.h" />
+    <ClInclude Include="Include\CKPE.Common.UICheckboxControl.h" />
+    <ClInclude Include="Include\CKPE.Common.UIColored.h" />
+    <ClInclude Include="Include\CKPE.Common.UIComboBox.h" />
+    <ClInclude Include="Include\CKPE.Common.UICustomBox.h" />
+    <ClInclude Include="Include\CKPE.Common.UIEditText.h" />
+    <ClInclude Include="Include\CKPE.Common.UIGroupBox.h" />
+    <ClInclude Include="Include\CKPE.Common.UIHeader.h" />
+    <ClInclude Include="Include\CKPE.Common.UIListBox.h" />
+    <ClInclude Include="Include\CKPE.Common.UIListView.h" />
+    <ClInclude Include="Include\CKPE.Common.UIMDIClient.h" />
+    <ClInclude Include="Include\CKPE.Common.UIMemo.h" />
+    <ClInclude Include="Include\CKPE.Common.UIMenus.h" />
+    <ClInclude Include="Include\CKPE.Common.UIPageControl.h" />
+    <ClInclude Include="Include\CKPE.Common.UIPopupMenu.h" />
+    <ClInclude Include="Include\CKPE.Common.UIProgressBar.h" />
+    <ClInclude Include="Include\CKPE.Common.UIPushButton.h" />
+    <ClInclude Include="Include\CKPE.Common.UIRadioButton.h" />
+    <ClInclude Include="Include\CKPE.Common.UIRichEdit20.h" />
+    <ClInclude Include="Include\CKPE.Common.UIScrollBar.h" />
+    <ClInclude Include="Include\CKPE.Common.UIStatusBar.h" />
+    <ClInclude Include="Include\CKPE.Common.UITimeOfDay.h" />
+    <ClInclude Include="Include\CKPE.Common.UIToolBar.h" />
+    <ClInclude Include="Include\CKPE.Common.UITrackBar.h" />
+    <ClInclude Include="Include\CKPE.Common.UITreeView.h" />
+    <ClInclude Include="Include\CKPE.Common.UIUpDown.h" />
+    <ClInclude Include="Include\CKPE.Common.UIVarCommon.h" />
+    <ClInclude Include="resource.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <ResourceCompile Include="resource.rc" />
+    <ResourceCompile Include="resource_version.rc" />
+  </ItemGroup>
+  <ItemGroup>
+    <Text Include="build_version.txt" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="scripts.ps1" />
+  </ItemGroup>
+  <ItemGroup>
+    <Image Include="..\Resources\about.png" />
+    <Image Include="..\Resources\aboutf4.png" />
+    <Image Include="..\Resources\aboutsf.png" />
+    <Image Include="..\Resources\Bitmap_430_w.bmp" />
+    <Image Include="..\Resources\check.bmp" />
+    <Image Include="..\Resources\check_darktheme.bmp" />
+    <Image Include="..\Resources\ckpe.ico" />
+    <Image Include="..\Resources\ckpe_boo.png" />
+    <Image Include="..\Resources\icon_error.bmp" />
+    <Image Include="..\Resources\icon_error.png" />
+    <Image Include="..\Resources\navmesh.bmp" />
+    <Image Include="..\Resources\scripts.bmp" />
+    <Image Include="..\Resources\storymanager.bmp" />
+    <Image Include="..\Resources\types.bmp" />
+    <Image Include="..\Resources\uncheck.bmp" />
+    <Image Include="..\Resources\uncheck_darktheme.bmp" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Label="ExtensionTargets">
+  </ImportGroup>
+</Project>

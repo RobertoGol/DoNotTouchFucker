@@ -1,0 +1,446 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Release-NoAVX2|x64">
+      <Configuration>Release-NoAVX2</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <VCProjectVersion>17.0</VCProjectVersion>
+    <Keyword>Win32Proj</Keyword>
+    <ProjectGuid>{6EDBC66E-6051-4889-B8B2-04E0EC9A54FA}</ProjectGuid>
+    <RootNamespace>CKPESkyrimSE</RootNamespace>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>v143</PlatformToolset>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <CharacterSet>MultiByte</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release-NoAVX2|x64'" Label="Configuration">
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>v143</PlatformToolset>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <CharacterSet>MultiByte</CharacterSet>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="ExtensionSettings">
+  </ImportGroup>
+  <ImportGroup Label="Shared">
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Condition="'$(Configuration)|$(Platform)'=='Release-NoAVX2|x64'" Label="PropertySheets">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <OutDir>$(SolutionDir)$(Platform)\</OutDir>
+    <IntDir>$(SolutionDir)$(Platform)\$(ProjectName)\$(Configuration)\</IntDir>
+    <IncludePath>$(SolutionDir)Dependencies\DirectXTex\include;$(SolutionDir)CKPE\Include;$(SolutionDir)CKPE.Fallout4\Include;$(SolutionDir)CKPE.Common\Include;$(SolutionDir)Dependencies\xbyak;$(SolutionDir)CKPE.Fallout4;$(SolutionDir)Dependencies\imgui;$(SolutionDir)Dependencies\libdeflate;$(SolutionDir)CKPE.PluginAPI\Include;$(IncludePath)</IncludePath>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release-NoAVX2|x64'">
+    <OutDir>$(SolutionDir)$(Platform)\</OutDir>
+    <IntDir>$(SolutionDir)$(Platform)\$(ProjectName)\$(Configuration)\</IntDir>
+    <IncludePath>$(SolutionDir)Dependencies\DirectXTex\include;$(SolutionDir)CKPE\Include;$(SolutionDir)CKPE.Fallout4\Include;$(SolutionDir)CKPE.Common\Include;$(SolutionDir)Dependencies\xbyak;$(SolutionDir)CKPE.Fallout4;$(SolutionDir)Dependencies\imgui;$(SolutionDir)Dependencies\libdeflate;$(SolutionDir)CKPE.PluginAPI\Include;$(IncludePath)</IncludePath>
+  </PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <SDLCheck>true</SDLCheck>
+      <PreprocessorDefinitions>NDEBUG;CKPEFALLOUT4_EXPORTS;_WINDOWS;_USRDLL;WIN32_LEAN_AND_MEAN;NOMINMAX;_CRT_SECURE_NO_WARNINGS;CKPE_NO_LOGGER_FUNCTION;XBYAK_NO_OP_NAMES;_SILENCE_CXX23_DENORM_DEPRECATION_WARNING;_SILENCE_ALL_CXX23_DEPRECATION_WARNINGS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <PrecompiledHeaderFile>
+      </PrecompiledHeaderFile>
+      <LanguageStandard>stdcpplatest</LanguageStandard>
+      <InlineFunctionExpansion>AnySuitable</InlineFunctionExpansion>
+      <FavorSizeOrSpeed>Speed</FavorSizeOrSpeed>
+      <RuntimeLibrary>MultiThreaded</RuntimeLibrary>
+      <FloatingPointModel>Fast</FloatingPointModel>
+      <CallingConvention>StdCall</CallingConvention>
+      <EnableEnhancedInstructionSet>AdvancedVectorExtensions</EnableEnhancedInstructionSet>
+      <UseFullPaths>false</UseFullPaths>
+      <DisableSpecificWarnings>6031;6387;26495;4244;26813;4312;4302;4311</DisableSpecificWarnings>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+      <OptimizeReferences>true</OptimizeReferences>
+      <GenerateDebugInformation>false</GenerateDebugInformation>
+      <EnableUAC>false</EnableUAC>
+      <AdditionalLibraryDirectories>$(SolutionDir)\Dependencies\DirectXTex\lib;$(SolutionDir)$(Platform);$(SolutionDir)$(Platform)\$(Configuration)\;$(SolutionDir)$(Platform)\Release\;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalDependencies>CKPE.lib;CKPE.Common.lib;CKPE.PluginAPI.lib;comctl32.lib;dxgi.lib;d3d11.lib;DirectXTex.lib;d3dcompiler.lib;dxguid.lib;ImGUI.lib;libdeflate.lib;shlwapi.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+    <PreBuildEvent>
+      <Command>powershell -ExecutionPolicy Bypass -File "$(SolutionDir)$(ProjectName)\scripts.ps1"</Command>
+    </PreBuildEvent>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release-NoAVX2|x64'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <SDLCheck>true</SDLCheck>
+      <PreprocessorDefinitions>NDEBUG;CKPEFALLOUT4_EXPORTS;_WINDOWS;_USRDLL;WIN32_LEAN_AND_MEAN;NOMINMAX;_CRT_SECURE_NO_WARNINGS;CKPE_NO_LOGGER_FUNCTION;XBYAK_NO_OP_NAMES;_SILENCE_CXX23_DENORM_DEPRECATION_WARNING;_SILENCE_ALL_CXX23_DEPRECATION_WARNINGS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <PrecompiledHeaderFile>
+      </PrecompiledHeaderFile>
+      <LanguageStandard>stdcpplatest</LanguageStandard>
+      <InlineFunctionExpansion>AnySuitable</InlineFunctionExpansion>
+      <FavorSizeOrSpeed>Speed</FavorSizeOrSpeed>
+      <RuntimeLibrary>MultiThreaded</RuntimeLibrary>
+      <FloatingPointModel>Fast</FloatingPointModel>
+      <CallingConvention>StdCall</CallingConvention>
+      <EnableEnhancedInstructionSet>StreamingSIMDExtensions2</EnableEnhancedInstructionSet>
+      <UseFullPaths>false</UseFullPaths>
+      <DisableSpecificWarnings>6031;6387;26495;4244;26813;4312;4302;4311</DisableSpecificWarnings>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+      <OptimizeReferences>true</OptimizeReferences>
+      <GenerateDebugInformation>false</GenerateDebugInformation>
+      <EnableUAC>false</EnableUAC>
+      <AdditionalLibraryDirectories>$(SolutionDir)\Dependencies\DirectXTex\lib;$(SolutionDir)$(Platform);$(SolutionDir)$(Platform)\$(Configuration)\;$(SolutionDir)$(Platform)\Release\;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalDependencies>CKPE.lib;CKPE.Common.lib;CKPE.PluginAPI.lib;comctl32.lib;dxgi.lib;d3d11.lib;DirectXTex.lib;d3dcompiler.lib;dxguid.lib;ImGUI.lib;libdeflate.lib;shlwapi.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+    <PreBuildEvent>
+      <Command>powershell -ExecutionPolicy Bypass -File "$(SolutionDir)$(ProjectName)\scripts.ps1"</Command>
+    </PreBuildEvent>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClCompile Include="..\Dependencies\DirectXTex\src\ScreenGrab11.cpp" />
+    <ClCompile Include="dllmain.cpp" />
+    <ClCompile Include="Src\CKPE.Fallout4.D3D11ImagespaceAA.cpp" />
+    <ClCompile Include="Src\CKPE.Fallout4.D3D11Shaders.cpp" />
+    <ClCompile Include="Src\CKPE.Fallout4.Runner.cpp" />
+    <ClCompile Include="Src\CKPE.Fallout4.VersionLists.cpp" />
+    <ClCompile Include="Src\EditorAPI\BaseFormComponent.cpp" />
+    <ClCompile Include="Src\EditorAPI\BSFile.cpp" />
+    <ClCompile Include="Src\EditorAPI\BSReadWriteLock.cpp" />
+    <ClCompile Include="Src\EditorAPI\BSResourceArchive2.cpp" />
+    <ClCompile Include="Src\EditorAPI\BSResourceEntryDB.cpp" />
+    <ClCompile Include="Src\EditorAPI\BSResourceLooseFiles.cpp" />
+    <ClCompile Include="Src\EditorAPI\BSSettings.cpp" />
+    <ClCompile Include="Src\EditorAPI\BSSpinLock.cpp" />
+    <ClCompile Include="Src\EditorAPI\BSString.cpp" />
+    <ClCompile Include="Src\EditorAPI\BSStringCache.cpp" />
+    <ClCompile Include="Src\EditorAPI\Forms\BGSLayer.cpp" />
+    <ClCompile Include="Src\EditorAPI\Forms\TESForm.cpp" />
+    <ClCompile Include="Src\EditorAPI\NiAPI\NiMemoryManager.cpp" />
+    <ClCompile Include="Src\EditorAPI\NiAPI\NiRefObject.cpp" />
+    <ClCompile Include="Src\EditorAPI\ObjectRefHandle.cpp" />
+    <ClCompile Include="Src\EditorAPI\TESDescription.cpp" />
+    <ClCompile Include="Src\EditorAPI\TESFile.cpp" />
+    <ClCompile Include="Src\EditorAPI\TESFullName.cpp" />
+    <ClCompile Include="Src\EditorAPI\TESTexture.cpp" />
+    <ClCompile Include="Src\Patches\CKPE.Fallout4.Patch.AddChangeRef.cpp" />
+    <ClCompile Include="Src\Patches\CKPE.Fallout4.Patch.AllowMultipleWindowAndMaster.cpp" />
+    <ClCompile Include="Src\Patches\CKPE.Fallout4.Patch.AllowSaveESMandMasterESP.cpp" />
+    <ClCompile Include="Src\Patches\CKPE.Fallout4.Patch.AssertD3D11.cpp" />
+    <ClCompile Include="Src\Patches\CKPE.Fallout4.Patch.BSArchiveManagerModded.cpp" />
+    <ClCompile Include="Src\Patches\CKPE.Fallout4.Patch.BSResourceLooseFiles.cpp" />
+    <ClCompile Include="Src\Patches\CKPE.Fallout4.Patch.BSStringRefRE.cpp" />
+    <ClCompile Include="Src\Patches\CKPE.Fallout4.Patch.CellViewWindow.cpp" />
+    <ClCompile Include="Src\Patches\CKPE.Fallout4.Patch.ChooseSoundFile.cpp" />
+    <ClCompile Include="Src\Patches\CKPE.Fallout4.Patch.Console.cpp" />
+    <ClCompile Include="Src\Patches\CKPE.Fallout4.Patch.CrashConditionItemGetCrime.cpp" />
+    <ClCompile Include="Src\Patches\CKPE.Fallout4.Patch.CrashDump.cpp" />
+    <ClCompile Include="Src\Patches\CKPE.Fallout4.Patch.CrashInvalidStrings.cpp" />
+    <ClCompile Include="Src\Patches\CKPE.Fallout4.Patch.CreateDDS.cpp" />
+    <ClCompile Include="Src\Patches\CKPE.Fallout4.Patch.D3D11.cpp" />
+    <ClCompile Include="Src\Patches\CKPE.Fallout4.Patch.DataWindow.cpp" />
+    <ClCompile Include="Src\Patches\CKPE.Fallout4.Patch.DisableAssertion.cpp" />
+    <ClCompile Include="Src\Patches\CKPE.Fallout4.Patch.DontMatchForms.cpp" />
+    <ClCompile Include="Src\Patches\CKPE.Fallout4.Patch.EnableGoInSelGame.cpp" />
+    <ClCompile Include="Src\Patches\CKPE.Fallout4.Patch.EncounterZone.cpp" />
+    <ClCompile Include="Src\Patches\CKPE.Fallout4.Patch.ESLTip.cpp" />
+    <ClCompile Include="Src\Patches\CKPE.Fallout4.Patch.Facegen.cpp" />
+    <ClCompile Include="Src\Patches\CKPE.Fallout4.Patch.FakeMoveLight.cpp" />
+    <ClCompile Include="Src\Patches\CKPE.Fallout4.Patch.FixBadPictureInRender.cpp" />
+    <ClCompile Include="Src\Patches\CKPE.Fallout4.Patch.FixBNet.cpp" />
+    <ClCompile Include="Src\Patches\CKPE.Fallout4.Patch.FixCrashMapMarkerCmd.cpp" />
+    <ClCompile Include="Src\Patches\CKPE.Fallout4.Patch.FixCrashNoRootMat.cpp" />
+    <ClCompile Include="Src\Patches\CKPE.Fallout4.Patch.FixCrashSpellEaxDur.cpp" />
+    <ClCompile Include="Src\Patches\CKPE.Fallout4.Patch.FixDeleteTintToRace.cpp" />
+    <ClCompile Include="Src\Patches\CKPE.Fallout4.Patch.FixInfiniteLoopPapyrusCompile.cpp" />
+    <ClCompile Include="Src\Patches\CKPE.Fallout4.Patch.FixLandspaceVNML.cpp" />
+    <ClCompile Include="Src\Patches\CKPE.Fallout4.Patch.FixLoadD3DCompiler.cpp" />
+    <ClCompile Include="Src\Patches\CKPE.Fallout4.Patch.FixPluginTXT.cpp" />
+    <ClCompile Include="Src\Patches\CKPE.Fallout4.Patch.FixQuoteCmdLine.cpp" />
+    <ClCompile Include="Src\Patches\CKPE.Fallout4.Patch.FixRecursiveSorting.cpp" />
+    <ClCompile Include="Src\Patches\CKPE.Fallout4.Patch.FixSky.cpp" />
+    <ClCompile Include="Src\Patches\CKPE.Fallout4.Patch.FixSmoothValue.cpp" />
+    <ClCompile Include="Src\Patches\CKPE.Fallout4.Patch.FixSortPropObjectMod.cpp" />
+    <ClCompile Include="Src\Patches\CKPE.Fallout4.Patch.FixSSAOInIntCell.cpp" />
+    <ClCompile Include="Src\Patches\CKPE.Fallout4.Patch.FixTabDeleteCrash.cpp" />
+    <ClCompile Include="Src\Patches\CKPE.Fallout4.Patch.FixVC.cpp" />
+    <ClCompile Include="Src\Patches\CKPE.Fallout4.Patch.FlowChartX.cpp" />
+    <ClCompile Include="Src\Patches\CKPE.Fallout4.Patch.HavokRigidBodyCrash.cpp" />
+    <ClCompile Include="Src\Patches\CKPE.Fallout4.Patch.IncreaseChunkSizeForSNAM.cpp" />
+    <ClCompile Include="Src\Patches\CKPE.Fallout4.Patch.LayersWindow.cpp" />
+    <ClCompile Include="Src\Patches\CKPE.Fallout4.Patch.LoadShaders.cpp" />
+    <ClCompile Include="Src\Patches\CKPE.Fallout4.Patch.MainWindow.cpp" />
+    <ClCompile Include="Src\Patches\CKPE.Fallout4.Patch.MemoryManager.cpp" />
+    <ClCompile Include="Src\Patches\CKPE.Fallout4.Patch.Misc.cpp" />
+    <ClCompile Include="Src\Patches\CKPE.Fallout4.Patch.ModernThemePatchAdditional.cpp" />
+    <ClCompile Include="Src\Patches\CKPE.Fallout4.Patch.NavMeshWindow.cpp" />
+    <ClCompile Include="Src\Patches\CKPE.Fallout4.Patch.ObjectWindow.cpp" />
+    <ClCompile Include="Src\Patches\CKPE.Fallout4.Patch.OptimizationLoad.cpp" />
+    <ClCompile Include="Src\Patches\CKPE.Fallout4.Patch.PapyrusEditorLimit.cpp" />
+    <ClCompile Include="Src\Patches\CKPE.Fallout4.Patch.PreCombined.cpp" />
+    <ClCompile Include="Src\Patches\CKPE.Fallout4.Patch.PreVis.cpp" />
+    <ClCompile Include="Src\Patches\CKPE.Fallout4.Patch.ProgressWindow.cpp" />
+    <ClCompile Include="Src\Patches\CKPE.Fallout4.Patch.RemoveUselessMessages.cpp" />
+    <ClCompile Include="Src\Patches\CKPE.Fallout4.Patch.RenameCreationKitApp.cpp" />
+    <ClCompile Include="Src\Patches\CKPE.Fallout4.Patch.RenderWindow.cpp" />
+    <ClCompile Include="Src\Patches\CKPE.Fallout4.Patch.RenderWindow60FPS.cpp" />
+    <ClCompile Include="Src\Patches\CKPE.Fallout4.Patch.ReplaceBSPointerHandleAndManager.cpp" />
+    <ClCompile Include="Src\Patches\CKPE.Fallout4.Patch.ResponseIgnoreMax.cpp" />
+    <ClCompile Include="Src\Patches\CKPE.Fallout4.Patch.ResponseWindow.cpp" />
+    <ClCompile Include="Src\Patches\CKPE.Fallout4.Patch.RunNetworkDisable.cpp" />
+    <ClCompile Include="Src\Patches\CKPE.Fallout4.Patch.SkipTopicInfoValidation.cpp" />
+    <ClCompile Include="Src\Patches\CKPE.Fallout4.Patch.SkipUpdateCheck.cpp" />
+    <ClCompile Include="Src\Patches\CKPE.Fallout4.Patch.SortCrashCombined.cpp" />
+    <ClCompile Include="Src\Patches\CKPE.Fallout4.Patch.TESDataHandlerHook.cpp" />
+    <ClCompile Include="Src\Patches\CKPE.Fallout4.Patch.TESFormHook.cpp" />
+    <ClCompile Include="Src\Patches\CKPE.Fallout4.Patch.TESHook.cpp" />
+    <ClCompile Include="Src\Patches\CKPE.Fallout4.Patch.UIDeffer.cpp" />
+    <ClCompile Include="Src\Patches\CKPE.Fallout4.Patch.UIHotkeys.cpp" />
+    <ClCompile Include="Src\Patches\CKPE.Fallout4.Patch.Unicode.cpp" />
+    <ClCompile Include="Src\Patches\CKPE.Fallout4.Patch.VersionControlMergeWorkaround.cpp" />
+    <ClCompile Include="Src\Patches\CKPE.Fallout4.Patch.WrongUpdateActorWnd.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="..\Dependencies\DirectXTex\include\ScreenGrab11.h" />
+    <ClInclude Include="Include\CKPE.Fallout4.D3D11ImagespaceAA.h" />
+    <ClInclude Include="Include\CKPE.Fallout4.D3D11Shaders.h" />
+    <ClInclude Include="Include\CKPE.Fallout4.Runner.h" />
+    <ClInclude Include="Include\CKPE.Fallout4.VersionLists.h" />
+    <ClInclude Include="Include\EditorAPI\BaseFormComponent.h" />
+    <ClInclude Include="Include\EditorAPI\BGSLocalizedString.h" />
+    <ClInclude Include="Include\EditorAPI\BGSMod.h" />
+    <ClInclude Include="Include\EditorAPI\BGSPickHandler.h" />
+    <ClInclude Include="Include\EditorAPI\BGSPreviewTransform.h" />
+    <ClInclude Include="Include\EditorAPI\BGSPrimitive.h" />
+    <ClInclude Include="Include\EditorAPI\BGSRenderWindow.h" />
+    <ClInclude Include="Include\EditorAPI\BGSRenderWindowCamera.h" />
+    <ClInclude Include="Include\EditorAPI\BGSRenderWindowEditModuleManager.h" />
+    <ClInclude Include="Include\EditorAPI\BGSRenderWindowReferenceEditModule.h" />
+    <ClInclude Include="Include\EditorAPI\BGSSoundTagComponent.h" />
+    <ClInclude Include="Include\EditorAPI\BGSUniqueObjectRef.h" />
+    <ClInclude Include="Include\EditorAPI\BSAtomicValue.h" />
+    <ClInclude Include="Include\EditorAPI\BSDynamicTriShape.h" />
+    <ClInclude Include="Include\EditorAPI\BSEntryString.h" />
+    <ClInclude Include="Include\EditorAPI\BSExtraData.h" />
+    <ClInclude Include="Include\EditorAPI\BSFadeNode.h" />
+    <ClInclude Include="Include\EditorAPI\BSFile.h" />
+    <ClInclude Include="Include\EditorAPI\BSFixedString.h" />
+    <ClInclude Include="Include\EditorAPI\BSGeometry.h" />
+    <ClInclude Include="Include\EditorAPI\BSGraphics.h" />
+    <ClInclude Include="Include\EditorAPI\BSHandleRefObject.h" />
+    <ClInclude Include="Include\EditorAPI\BSLight.h" />
+    <ClInclude Include="Include\EditorAPI\BSLines.h" />
+    <ClInclude Include="Include\EditorAPI\BSLock.h" />
+    <ClInclude Include="Include\EditorAPI\BSMultiBoundRoom.h" />
+    <ClInclude Include="Include\EditorAPI\BSPointerHandleManager.h" />
+    <ClInclude Include="Include\EditorAPI\BSPortalGraph.h" />
+    <ClInclude Include="Include\EditorAPI\BSReadWriteLock.h" />
+    <ClInclude Include="Include\EditorAPI\BSResource.h" />
+    <ClInclude Include="Include\EditorAPI\BSResourceArchive2.h" />
+    <ClInclude Include="Include\EditorAPI\BSResourceEntryDB.h" />
+    <ClInclude Include="Include\EditorAPI\BSResourceLooseFiles.h" />
+    <ClInclude Include="Include\EditorAPI\BSSettings.h" />
+    <ClInclude Include="Include\EditorAPI\BSIStream.h" />
+    <ClInclude Include="Include\EditorAPI\BSShaderMaterial.h" />
+    <ClInclude Include="Include\EditorAPI\BSShaderProperty.h" />
+    <ClInclude Include="Include\EditorAPI\BSSkin.h" />
+    <ClInclude Include="Include\EditorAPI\BSSpinLock.h" />
+    <ClInclude Include="Include\EditorAPI\BSString.h" />
+    <ClInclude Include="Include\EditorAPI\BSStringCache.h" />
+    <ClInclude Include="Include\EditorAPI\BSSystemFile.h" />
+    <ClInclude Include="Include\EditorAPI\BSTArray.h" />
+    <ClInclude Include="Include\EditorAPI\BSTEvents.h" />
+    <ClInclude Include="Include\EditorAPI\BSTextureSet.h" />
+    <ClInclude Include="Include\EditorAPI\BSTList.h" />
+    <ClInclude Include="Include\EditorAPI\BSTriShape.h" />
+    <ClInclude Include="Include\EditorAPI\BSTSmartPointer.h" />
+    <ClInclude Include="Include\EditorAPI\CRC.h" />
+    <ClInclude Include="Include\EditorAPI\Forms\BGSColorForm.h" />
+    <ClInclude Include="Include\EditorAPI\Forms\BGSKeyword.h" />
+    <ClInclude Include="Include\EditorAPI\Forms\BGSLayer.h" />
+    <ClInclude Include="Include\EditorAPI\Forms\BGSMaterialSwap.h" />
+    <ClInclude Include="Include\EditorAPI\Forms\BGSModelMaterialSwap.h" />
+    <ClInclude Include="Include\EditorAPI\Forms\BGSTransform.h" />
+    <ClInclude Include="Include\EditorAPI\Forms\BGSVoiceType.h" />
+    <ClInclude Include="Include\EditorAPI\Forms\TESActorValue.h" />
+    <ClInclude Include="Include\EditorAPI\Forms\TESBoundObject.h" />
+    <ClInclude Include="Include\EditorAPI\Forms\TESCellUseList.h" />
+    <ClInclude Include="Include\EditorAPI\Forms\TESCondition.h" />
+    <ClInclude Include="Include\EditorAPI\Forms\TESForm.h" />
+    <ClInclude Include="Include\EditorAPI\Forms\TESLandTexture.h" />
+    <ClInclude Include="Include\EditorAPI\Forms\TESObject.h" />
+    <ClInclude Include="Include\EditorAPI\Forms\TESObjectARMO.h" />
+    <ClInclude Include="Include\EditorAPI\Forms\TESObjectCELL.h" />
+    <ClInclude Include="Include\EditorAPI\Forms\TESObjectLAND.h" />
+    <ClInclude Include="Include\EditorAPI\Forms\TESObjectLIGH.h" />
+    <ClInclude Include="Include\EditorAPI\Forms\TESObjectREFR.h" />
+    <ClInclude Include="Include\EditorAPI\Forms\TESQuest.h" />
+    <ClInclude Include="Include\EditorAPI\Forms\TESTopic.h" />
+    <ClInclude Include="Include\EditorAPI\Forms\TESTopicInfo.h" />
+    <ClInclude Include="Include\EditorAPI\I\IMemoryHeap.h" />
+    <ClInclude Include="Include\EditorAPI\I\IMemoryStore.h" />
+    <ClInclude Include="Include\EditorAPI\I\IMemoryStoreBase.h" />
+    <ClInclude Include="Include\EditorAPI\M\MemoryManager.h" />
+    <ClInclude Include="Include\EditorAPI\NiAPI\NiAVObject.h" />
+    <ClInclude Include="Include\EditorAPI\NiAPI\NiCollisionObject.h" />
+    <ClInclude Include="Include\EditorAPI\NiAPI\NiColor.h" />
+    <ClInclude Include="Include\EditorAPI\NiAPI\NiFlags.h" />
+    <ClInclude Include="Include\EditorAPI\NiAPI\NiLight.h" />
+    <ClInclude Include="Include\EditorAPI\NiAPI\NiMatrix.h" />
+    <ClInclude Include="Include\EditorAPI\NiAPI\NiMemoryManager.h" />
+    <ClInclude Include="Include\EditorAPI\NiAPI\NiNode.h" />
+    <ClInclude Include="Include\EditorAPI\NiAPI\NiObject.h" />
+    <ClInclude Include="Include\EditorAPI\NiAPI\NiObjectNET.h" />
+    <ClInclude Include="Include\EditorAPI\NiAPI\NiPoint.h" />
+    <ClInclude Include="Include\EditorAPI\NiAPI\NiPointer.h" />
+    <ClInclude Include="Include\EditorAPI\NiAPI\NiPointLight.h" />
+    <ClInclude Include="Include\EditorAPI\NiAPI\NiProperty.h" />
+    <ClInclude Include="Include\EditorAPI\NiAPI\NiRefObject.h" />
+    <ClInclude Include="Include\EditorAPI\NiAPI\NiRTTI.h" />
+    <ClInclude Include="Include\EditorAPI\NiAPI\NiTexture.h" />
+    <ClInclude Include="Include\EditorAPI\NiAPI\NiTObjectArray.h" />
+    <ClInclude Include="Include\EditorAPI\NiAPI\NiTransform.h" />
+    <ClInclude Include="Include\EditorAPI\NiAPI\NiTSimpleArray.h" />
+    <ClInclude Include="Include\EditorAPI\NiAPI\NiTypes.h" />
+    <ClInclude Include="Include\EditorAPI\ObjectRefHandle.h" />
+    <ClInclude Include="Include\EditorAPI\S\ScrapHeap.h" />
+    <ClInclude Include="Include\EditorAPI\TES.h" />
+    <ClInclude Include="Include\EditorAPI\TESDataHandler.h" />
+    <ClInclude Include="Include\EditorAPI\TESDescription.h" />
+    <ClInclude Include="Include\EditorAPI\TESFile.h" />
+    <ClInclude Include="Include\EditorAPI\TESFullName.h" />
+    <ClInclude Include="Include\EditorAPI\TESTexture.h" />
+    <ClInclude Include="Include\Patches\CKPE.Fallout4.Patch.AddChangeRef.h" />
+    <ClInclude Include="Include\Patches\CKPE.Fallout4.Patch.AllowMultipleWindowAndMaster.h" />
+    <ClInclude Include="Include\Patches\CKPE.Fallout4.Patch.AllowSaveESMandMasterESP.h" />
+    <ClInclude Include="Include\Patches\CKPE.Fallout4.Patch.AssertD3D11.h" />
+    <ClInclude Include="Include\Patches\CKPE.Fallout4.Patch.BSArchiveManagerModded.h" />
+    <ClInclude Include="Include\Patches\CKPE.Fallout4.Patch.BSResourceLooseFiles.h" />
+    <ClInclude Include="Include\Patches\CKPE.Fallout4.Patch.BSStringRefRE.h" />
+    <ClInclude Include="Include\Patches\CKPE.Fallout4.Patch.CellViewWindow.h" />
+    <ClInclude Include="Include\Patches\CKPE.Fallout4.Patch.ChooseSoundFile.h" />
+    <ClInclude Include="Include\Patches\CKPE.Fallout4.Patch.Console.h" />
+    <ClInclude Include="Include\Patches\CKPE.Fallout4.Patch.CrashConditionItemGetCrime.h" />
+    <ClInclude Include="Include\Patches\CKPE.Fallout4.Patch.CrashDump.h" />
+    <ClInclude Include="Include\Patches\CKPE.Fallout4.Patch.CrashInvalidStrings.h" />
+    <ClInclude Include="Include\Patches\CKPE.Fallout4.Patch.CreateDDS.h" />
+    <ClInclude Include="Include\Patches\CKPE.Fallout4.Patch.D3D11.h" />
+    <ClInclude Include="Include\Patches\CKPE.Fallout4.Patch.DataWindow.h" />
+    <ClInclude Include="Include\Patches\CKPE.Fallout4.Patch.DisableAssertion.h" />
+    <ClInclude Include="Include\Patches\CKPE.Fallout4.Patch.DontMatchForms.h" />
+    <ClInclude Include="Include\Patches\CKPE.Fallout4.Patch.EnableGoInSelGame.h" />
+    <ClInclude Include="Include\Patches\CKPE.Fallout4.Patch.EncounterZone.h" />
+    <ClInclude Include="Include\Patches\CKPE.Fallout4.Patch.ESLTip.h" />
+    <ClInclude Include="Include\Patches\CKPE.Fallout4.Patch.Facegen.h" />
+    <ClInclude Include="Include\Patches\CKPE.Fallout4.Patch.FakeMoveLight.h" />
+    <ClInclude Include="Include\Patches\CKPE.Fallout4.Patch.FixBadPictureInRender.h" />
+    <ClInclude Include="Include\Patches\CKPE.Fallout4.Patch.FixBNet.h" />
+    <ClInclude Include="Include\Patches\CKPE.Fallout4.Patch.FixCrashMapMarkerCmd.h" />
+    <ClInclude Include="Include\Patches\CKPE.Fallout4.Patch.FixCrashNoRootMat.h" />
+    <ClInclude Include="Include\Patches\CKPE.Fallout4.Patch.FixCrashSpellEaxDur.h" />
+    <ClInclude Include="Include\Patches\CKPE.Fallout4.Patch.FixDeleteTintToRace.h" />
+    <ClInclude Include="Include\Patches\CKPE.Fallout4.Patch.FixInfiniteLoopPapyrusCompile.h" />
+    <ClInclude Include="Include\Patches\CKPE.Fallout4.Patch.FixLandspaceVNML.h" />
+    <ClInclude Include="Include\Patches\CKPE.Fallout4.Patch.FixLoadD3DCompiler.h" />
+    <ClInclude Include="Include\Patches\CKPE.Fallout4.Patch.FixPluginTXT.h" />
+    <ClInclude Include="Include\Patches\CKPE.Fallout4.Patch.FixQuoteCmdLine.h" />
+    <ClInclude Include="Include\Patches\CKPE.Fallout4.Patch.FixRecursiveSorting.h" />
+    <ClInclude Include="Include\Patches\CKPE.Fallout4.Patch.FixSky.h" />
+    <ClInclude Include="Include\Patches\CKPE.Fallout4.Patch.FixSmoothValue.h" />
+    <ClInclude Include="Include\Patches\CKPE.Fallout4.Patch.FixSortPropObjectMod.h" />
+    <ClInclude Include="Include\Patches\CKPE.Fallout4.Patch.FixSSAOInIntCell.h" />
+    <ClInclude Include="Include\Patches\CKPE.Fallout4.Patch.FixTabDeleteCrash.h" />
+    <ClInclude Include="Include\Patches\CKPE.Fallout4.Patch.FixVC.h" />
+    <ClInclude Include="Include\Patches\CKPE.Fallout4.Patch.FlowChartX.h" />
+    <ClInclude Include="Include\Patches\CKPE.Fallout4.Patch.HavokRigidBodyCrash.h" />
+    <ClInclude Include="Include\Patches\CKPE.Fallout4.Patch.IncreaseChunkSizeForSNAM.h" />
+    <ClInclude Include="Include\Patches\CKPE.Fallout4.Patch.LayersWindow.h" />
+    <ClInclude Include="Include\Patches\CKPE.Fallout4.Patch.LoadShaders.h" />
+    <ClInclude Include="Include\Patches\CKPE.Fallout4.Patch.MainWindow.h" />
+    <ClInclude Include="Include\Patches\CKPE.Fallout4.Patch.MemoryManager.h" />
+    <ClInclude Include="Include\Patches\CKPE.Fallout4.Patch.Misc.h" />
+    <ClInclude Include="Include\Patches\CKPE.Fallout4.Patch.ModernThemePatchAdditional.h" />
+    <ClInclude Include="Include\Patches\CKPE.Fallout4.Patch.NavMeshWindow.h" />
+    <ClInclude Include="Include\Patches\CKPE.Fallout4.Patch.ObjectWindow.h" />
+    <ClInclude Include="Include\Patches\CKPE.Fallout4.Patch.OptimizationLoad.h" />
+    <ClInclude Include="Include\Patches\CKPE.Fallout4.Patch.PapyrusEditorLimit.h" />
+    <ClInclude Include="Include\Patches\CKPE.Fallout4.Patch.PreCombined.h" />
+    <ClInclude Include="Include\Patches\CKPE.Fallout4.Patch.PreVis.h" />
+    <ClInclude Include="Include\Patches\CKPE.Fallout4.Patch.ProgressWindow.h" />
+    <ClInclude Include="Include\Patches\CKPE.Fallout4.Patch.RemoveUselessMessages.h" />
+    <ClInclude Include="Include\Patches\CKPE.Fallout4.Patch.RenameCreationKitApp.h" />
+    <ClInclude Include="Include\Patches\CKPE.Fallout4.Patch.RenderWindow.h" />
+    <ClInclude Include="Include\Patches\CKPE.Fallout4.Patch.RenderWindow60FPS.h" />
+    <ClInclude Include="Include\Patches\CKPE.Fallout4.Patch.ReplaceBSPointerHandleAndManager.h" />
+    <ClInclude Include="Include\Patches\CKPE.Fallout4.Patch.ResponseIgnoreMax.h" />
+    <ClInclude Include="Include\Patches\CKPE.Fallout4.Patch.ResponseWindow.h" />
+    <ClInclude Include="Include\Patches\CKPE.Fallout4.Patch.RunNetworkDisable.h" />
+    <ClInclude Include="Include\Patches\CKPE.Fallout4.Patch.SkipTopicInfoValidation.h" />
+    <ClInclude Include="Include\Patches\CKPE.Fallout4.Patch.SkipUpdateCheck.h" />
+    <ClInclude Include="Include\Patches\CKPE.Fallout4.Patch.SortCrashCombined.h" />
+    <ClInclude Include="Include\Patches\CKPE.Fallout4.Patch.TESDataHandlerHook.h" />
+    <ClInclude Include="Include\Patches\CKPE.Fallout4.Patch.TESFormHook.h" />
+    <ClInclude Include="Include\Patches\CKPE.Fallout4.Patch.TESHook.h" />
+    <ClInclude Include="Include\Patches\CKPE.Fallout4.Patch.UIDeffer.h" />
+    <ClInclude Include="Include\Patches\CKPE.Fallout4.Patch.UIHotkeys.h" />
+    <ClInclude Include="Include\Patches\CKPE.Fallout4.Patch.Unicode.h" />
+    <ClInclude Include="Include\Patches\CKPE.Fallout4.Patch.VersionControlMergeWorkaround.h" />
+    <ClInclude Include="Include\Patches\CKPE.Fallout4.Patch.WrongUpdateActorWnd.h" />
+    <ClInclude Include="resource.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <ResourceCompile Include="resource.rc" />
+    <ResourceCompile Include="resource_version.rc" />
+  </ItemGroup>
+  <ItemGroup>
+    <FxCompile Include="..\Shaders\FXAA_PS.hlsl">
+      <ShaderModel Condition="'$(Configuration)|$(Platform)'=='Release-NoAVX2|x64'">5.0</ShaderModel>
+      <ShaderModel Condition="'$(Configuration)|$(Platform)'=='Release|x64'">5.0</ShaderModel>
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Pixel</ShaderType>
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Release-NoAVX2|x64'">Pixel</ShaderType>
+    </FxCompile>
+    <FxCompile Include="..\Shaders\FXAA_VS.hlsl">
+      <ShaderModel Condition="'$(Configuration)|$(Platform)'=='Release-NoAVX2|x64'">5.0</ShaderModel>
+      <ShaderModel Condition="'$(Configuration)|$(Platform)'=='Release|x64'">5.0</ShaderModel>
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Vertex</ShaderType>
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Release-NoAVX2|x64'">Vertex</ShaderType>
+    </FxCompile>
+    <FxCompile Include="..\Shaders\TAA_PS.hlsl">
+      <ShaderModel Condition="'$(Configuration)|$(Platform)'=='Release-NoAVX2|x64'">5.0</ShaderModel>
+      <ShaderModel Condition="'$(Configuration)|$(Platform)'=='Release|x64'">5.0</ShaderModel>
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Release-NoAVX2|x64'">Pixel</ShaderType>
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Pixel</ShaderType>
+    </FxCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <Text Include="build_version.txt" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Label="ExtensionTargets">
+  </ImportGroup>
+</Project>
